@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/icon-512.png" width="128" height="128" alt="MuslimSalat"></p>
+
 # MuslimSalat Prayer Times API
 
 MuslimSalat gives Islamic prayer times (Fajr, sunrise, Dhuhr, Asr, Maghrib, Isha), Hijri dates, Ramadan suhoor and iftar times, and the Qibla direction for any place. The API has been free since 2012 and answers in JSON, JSONP or iCalendar.
