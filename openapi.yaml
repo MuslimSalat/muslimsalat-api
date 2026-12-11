@@ -1,0 +1,1520 @@
+openapi: 3.1.0
+info:
+  title: MuslimSalat Prayer Times API
+  version: '5.0'
+  summary: Prayer times that match local mosque timetables, as JSON, JSONP and iCal.
+  description: |-
+    Islamic prayer times (Fajr, sunrise, Dhuhr, Asr, Maghrib, Isha), Hijri dates, Ramadan suhoor and iftar, and Qibla direction for any place, as JSON, JSONP or iCalendar. Free and in use since 2012.
+
+    **Local timetables.** Unless you pass `method`, each place gets the timetable its local mosque or authority follows (for example Regent's Park Mosque for London, Umm al-Qura for Makkah), named in every reply. `/api/methods.json` lists the 67 methods and timetables.
+
+    **API key.** Free keys are issued at https://docs.globalquran.com/keys?for=salat. The site asks every new app, site and widget to send one, as `?key=` (or `apikey=`) or the `X-API-Key` header. Apps that already used the API keep working without one. Requests without a key are answered today, but a keyless caller may get a `notice` field and `X-MuslimSalat-Notice` header, and new keyless callers may be refused with `status_code` 11. A wrong key on a data call is treated like no key; use `/v1/key/check` to test one. Fair use; limits belong to your key (HTTP 429 when exceeded).
+
+    **Things to know**
+    - A place that is not found is HTTP 200 with `status_valid` 0. Always check `status_valid`.
+    - Place names are matched loosely; send `lat,lng` when you have it and check `address` and `country_code`.
+    - Times are 12-hour strings such as `"6:05 am"`, local to `timezone_name`; dates are not zero-padded (`"2026-12-6"`).
+    - Near the poles a time that does not occur that day is an empty string.
+    - Many numbers are strings (`latitude`, `qibla_direction`, `timezone`, `daylight`) for compatibility with the 2012 format.
+    - Replies are cacheable until the next 00:00 UTC (`Cache-Control`, `ETag`, `Last-Modified`; `If-Modified-Since` gives 304).
+    - CORS is open, so browsers can call the API directly; JSONP is also available.
+    - Ramadan start and Hijri dates are calculated; local moon sighting can differ by a day.
+
+    Docs: https://muslimsalat.com/api/ · MCP server for AI assistants: https://mcp.muslimsalat.com
+  termsOfService: https://muslimsalat.com/terms
+  contact:
+    name: MuslimSalat
+    url: https://muslimsalat.com/developers
+    email: info@muslimsalat.com
+  x-logo:
+    url: https://muslimsalat.com/static/logo.png
+    altText: MuslimSalat
+    backgroundColor: '#FFFFFF'
+    href: https://muslimsalat.com/developers
+externalDocs:
+  description: API documentation
+  url: https://muslimsalat.com/api/
+servers:
+- url: https://muslimsalat.com
+security:
+- {}
+- ApiKeyHeader: []
+- ApiKeyQuery: []
+tags:
+- name: Prayer times
+  description: Daily to yearly prayer times as JSON or JSONP.
+- name: Calendar feeds
+  description: iCalendar subscriptions and printable PDF timetables.
+- name: Methods
+  description: Calculation methods and local timetables.
+- name: Qibla
+  description: Qibla compass images and the live Qibla finder.
+- name: Keys
+  description: API key check.
+paths:
+  /{location}.json:
+    get:
+      tags:
+      - Prayer times
+      operationId: getTodayPrayerTimes
+      summary: Today's prayer times for a place
+      description: Short form of `/{location}/daily.json`.
+      parameters:
+      - $ref: '#/components/parameters/location'
+      - $ref: '#/components/parameters/date'
+      - $ref: '#/components/parameters/method'
+      - $ref: '#/components/parameters/asr'
+      - $ref: '#/components/parameters/fajr'
+      - $ref: '#/components/parameters/isha'
+      - $ref: '#/components/parameters/ramadan'
+      - $ref: '#/components/parameters/show_all'
+      - $ref: '#/components/parameters/jsoncallback'
+      - $ref: '#/components/parameters/callback'
+      - $ref: '#/components/parameters/title'
+      responses:
+        '200':
+          description: Prayer times, or a not-found or refused reply. Always check `status_valid` (1 = success). With `jsoncallback`/`callback` the same JSON is wrapped as `name({...});`.
+          headers:
+            X-MuslimSalat-Notice:
+              $ref: '#/components/headers/Notice'
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrayerTimesReply'
+              examples:
+                london:
+                  summary: 'London, daily (local timetable: Regent''s Park Mosque)'
+                  value:
+                    title: ''
+                    query: london
+                    for: daily
+                    method: 5
+                    prayer_method_name: Regent's Park Mosque (London Central Mosque)
+                    daylight: '0'
+                    timezone: '0'
+                    map_image: https://maps.google.com/maps/api/staticmap?center=51.508129,-0.128005&sensor=false&zoom=13&size=300x300
+                    sealevel: '25'
+                    today_weather:
+                      pressure: 1017
+                      temperature: '7'
+                    link: http://muslimsalat.com/london
+                    qibla_direction: '118.99'
+                    latitude: '51.508129'
+                    longitude: '-0.128005'
+                    address: London, UK
+                    city: London
+                    state: ''
+                    postal_code: ''
+                    country: UK
+                    country_code: GB
+                    items:
+                    - date_for: '2026-12-11'
+                      fajr: 6:11 am
+                      shurooq: 7:53 am
+                      dhuhr: 11:59 am
+                      asr: 1:37 pm
+                      maghrib: 3:54 pm
+                      isha: 5:31 pm
+                      asr_hanafi: 2:07 pm
+                      hijri_date: '1448-07-02'
+                    status_valid: 1
+                    status_code: 1
+                    status_description: Success.
+                    prayer_method_id: regents-park
+                    timezone_name: Europe/London
+                    hijri: '1448-07-02'
+                not_found:
+                  summary: Place not found (still HTTP 200)
+                  value:
+                    title: null
+                    query: zzqxqxnoplace
+                    for: daily
+                    method: Auto Select
+                    prayer_method_name: ''
+                    daylight: false
+                    status_valid: 0
+                    status_code: 0
+                    status_description: Failed.
+                    status_error:
+                      invalid_query: Could not find your searched location, please use different word/location and try again.
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /{location}/{times}.json:
+    get:
+      tags:
+      - Prayer times
+      operationId: getPrayerTimes
+      summary: Prayer times for a place over a day, week, month, year or Ramadan
+      description: Returns the timetable the place's local mosque or authority follows unless `method`, `asr`, `fajr` or `isha` is given. All times are local to `timezone_name`, with daylight saving applied on each day.
+      parameters:
+      - $ref: '#/components/parameters/location'
+      - $ref: '#/components/parameters/times'
+      - $ref: '#/components/parameters/date'
+      - $ref: '#/components/parameters/method'
+      - $ref: '#/components/parameters/asr'
+      - $ref: '#/components/parameters/fajr'
+      - $ref: '#/components/parameters/isha'
+      - $ref: '#/components/parameters/ramadan'
+      - $ref: '#/components/parameters/show_all'
+      - $ref: '#/components/parameters/jsoncallback'
+      - $ref: '#/components/parameters/callback'
+      - $ref: '#/components/parameters/title'
+      responses:
+        '200':
+          description: Prayer times, or a not-found or refused reply. Always check `status_valid` (1 = success). With `jsoncallback`/`callback` the same JSON is wrapped as `name({...});`.
+          headers:
+            X-MuslimSalat-Notice:
+              $ref: '#/components/headers/Notice'
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrayerTimesReply'
+              examples:
+                coordinates_weekly:
+                  summary: lat,lng, weekly
+                  value:
+                    title: ''
+                    query: 51.5074,-0.1278
+                    for: weekly
+                    method: 5
+                    prayer_method_name: Regent's Park Mosque (London Central Mosque)
+                    daylight: '0'
+                    timezone: '0'
+                    map_image: https://maps.google.com/maps/api/staticmap?center=51.507400,-0.127800&sensor=false&zoom=13&size=300x300
+                    sealevel: '25'
+                    today_weather:
+                      pressure: 1017
+                      temperature: '7'
+                    link: http://muslimsalat.com/51.5074%2C-0.1278
+                    qibla_direction: '118.99'
+                    latitude: '51.507400'
+                    longitude: '-0.127800'
+                    address: London, England, United Kingdom
+                    city: London
+                    state: England
+                    postal_code: ''
+                    country: United Kingdom
+                    country_code: GB
+                    items:
+                    - date_for: '2026-12-11'
+                      fajr: 6:11 am
+                      shurooq: 7:53 am
+                      dhuhr: 11:59 am
+                      asr: 1:37 pm
+                      maghrib: 3:54 pm
+                      isha: 5:31 pm
+                      asr_hanafi: 2:07 pm
+                      hijri_date: '1448-07-02'
+                    - date_for: '2026-12-12'
+                      fajr: 6:12 am
+                      shurooq: 7:54 am
+                      dhuhr: 11:59 am
+                      asr: 1:37 pm
+                      maghrib: 3:54 pm
+                      isha: 5:31 pm
+                      asr_hanafi: 2:07 pm
+                      hijri_date: '1448-07-03'
+                    - date_for: '2026-12-13'
+                      fajr: 6:13 am
+                      shurooq: 7:55 am
+                      dhuhr: 12:00 pm
+                      asr: 1:37 pm
+                      maghrib: 3:54 pm
+                      isha: 5:31 pm
+                      asr_hanafi: 2:07 pm
+                      hijri_date: '1448-07-04'
+                    - date_for: '2026-12-14'
+                      fajr: 6:14 am
+                      shurooq: 7:56 am
+                      dhuhr: 12:00 pm
+                      asr: 1:37 pm
+                      maghrib: 3:54 pm
+                      isha: 5:31 pm
+                      asr_hanafi: 2:07 pm
+                      hijri_date: '1448-07-05'
+                    - date_for: '2026-12-15'
+                      fajr: 6:15 am
+                      shurooq: 7:57 am
+                      dhuhr: 12:01 pm
+                      asr: 1:37 pm
+                      maghrib: 3:54 pm
+                      isha: 5:31 pm
+                      asr_hanafi: 2:07 pm
+                      hijri_date: '1448-07-06'
+                    - date_for: '2026-12-16'
+                      fajr: 6:16 am
+                      shurooq: 7:58 am
+                      dhuhr: 12:01 pm
+                      asr: 1:38 pm
+                      maghrib: 3:55 pm
+                      isha: 5:32 pm
+                      asr_hanafi: 2:07 pm
+                      hijri_date: '1448-07-07'
+                    - date_for: '2026-12-17'
+                      fajr: 6:17 am
+                      shurooq: 7:58 am
+                      dhuhr: 12:02 pm
+                      asr: 1:38 pm
+                      maghrib: 3:55 pm
+                      isha: 5:32 pm
+                      asr_hanafi: 2:08 pm
+                      hijri_date: '1448-07-08'
+                    status_valid: 1
+                    status_code: 1
+                    status_description: Success.
+                    prayer_method_id: regents-park
+                    timezone_name: Europe/London
+                    hijri: '1448-07-02'
+                monthly_from_date:
+                  summary: monthly from 2026-12-28 (rest of the month)
+                  value:
+                    title: ''
+                    query: 51.5074,-0.1278
+                    for: monthly
+                    method: 5
+                    prayer_method_name: Regent's Park Mosque (London Central Mosque)
+                    daylight: '0'
+                    timezone: '0'
+                    map_image: https://maps.google.com/maps/api/staticmap?center=51.507400,-0.127800&sensor=false&zoom=13&size=300x300
+                    sealevel: '25'
+                    today_weather:
+                      pressure: 1017
+                      temperature: '7'
+                    link: http://muslimsalat.com/51.5074%2C-0.1278
+                    qibla_direction: '118.99'
+                    latitude: '51.507400'
+                    longitude: '-0.127800'
+                    address: London, England, United Kingdom
+                    city: London
+                    state: England
+                    postal_code: ''
+                    country: United Kingdom
+                    country_code: GB
+                    items:
+                    - date_for: '2026-12-28'
+                      fajr: 6:25 am
+                      shurooq: 8:03 am
+                      dhuhr: 12:07 pm
+                      asr: 1:44 pm
+                      maghrib: 4:01 pm
+                      isha: 5:38 pm
+                      asr_hanafi: 2:14 pm
+                      hijri_date: '1448-07-19'
+                    - date_for: '2026-12-29'
+                      fajr: 6:26 am
+                      shurooq: 8:03 am
+                      dhuhr: 12:08 pm
+                      asr: 1:45 pm
+                      maghrib: 4:02 pm
+                      isha: 5:39 pm
+                      asr_hanafi: 2:15 pm
+                      hijri_date: '1448-07-20'
+                    - date_for: '2026-12-30'
+                      fajr: 6:26 am
+                      shurooq: 8:03 am
+                      dhuhr: 12:08 pm
+                      asr: 1:46 pm
+                      maghrib: 4:03 pm
+                      isha: 5:40 pm
+                      asr_hanafi: 2:16 pm
+                      hijri_date: '1448-07-21'
+                    - date_for: '2026-12-31'
+                      fajr: 6:26 am
+                      shurooq: 8:03 am
+                      dhuhr: 12:08 pm
+                      asr: 1:46 pm
+                      maghrib: 4:04 pm
+                      isha: 5:41 pm
+                      asr_hanafi: 2:16 pm
+                      hijri_date: '1448-07-22'
+                    status_valid: 1
+                    status_code: 1
+                    status_description: Success.
+                    prayer_method_id: regents-park
+                    timezone_name: Europe/London
+                    hijri: '1448-07-19'
+                method_isna:
+                  summary: New York with method=isna
+                  value:
+                    title: ''
+                    query: 40.7128,-74.0060
+                    for: daily
+                    method: 4
+                    prayer_method_name: ISNA / Fiqh Council of North America (15°)
+                    daylight: '0'
+                    timezone: '-5'
+                    map_image: https://maps.google.com/maps/api/staticmap?center=40.712800,-74.006000&sensor=false&zoom=13&size=300x300
+                    sealevel: '57'
+                    today_weather:
+                      pressure: 1002
+                      temperature: '7'
+                    link: http://muslimsalat.com/40.7128%2C-74.0060
+                    qibla_direction: '58.48'
+                    latitude: '40.712800'
+                    longitude: '-74.006000'
+                    address: New York City, New York, United States
+                    city: New York City
+                    state: New York
+                    postal_code: ''
+                    country: United States
+                    country_code: US
+                    items:
+                    - date_for: '2026-12-11'
+                      fajr: 5:49 am
+                      shurooq: 7:10 am
+                      dhuhr: 11:50 am
+                      asr: 2:12 pm
+                      maghrib: 4:30 pm
+                      isha: 5:50 pm
+                      asr_hanafi: 2:49 pm
+                      hijri_date: '1448-07-02'
+                    status_valid: 1
+                    status_code: 1
+                    status_description: Success.
+                    prayer_method_id: isna
+                    timezone_name: America/New_York
+                    hijri: '1448-07-02'
+                hanafi_ramadan_flag:
+                  summary: Karachi with asr=hanafi&ramadan=1 (imsak and iftar added)
+                  value:
+                    title: ''
+                    query: 24.8607,67.0011
+                    for: daily
+                    method: 3
+                    prayer_method_name: University of Islamic Sciences, Karachi (Hanafi Asr)
+                    daylight: '0'
+                    timezone: '5'
+                    map_image: https://maps.google.com/maps/api/staticmap?center=24.860700,67.001100&sensor=false&zoom=13&size=300x300
+                    sealevel: '8'
+                    today_weather:
+                      pressure: 1014
+                      temperature: '24'
+                    link: http://muslimsalat.com/24.8607%2C67.0011
+                    qibla_direction: '267.74'
+                    latitude: '24.860700'
+                    longitude: '67.001100'
+                    address: Karachi, Sindh, Pakistan
+                    city: Karachi
+                    state: Sindh
+                    postal_code: ''
+                    country: Pakistan
+                    country_code: PK
+                    items:
+                    - date_for: '2026-12-11'
+                      fajr: 5:45 am
+                      shurooq: 7:06 am
+                      dhuhr: 12:25 pm
+                      asr: 4:08 pm
+                      maghrib: 5:44 pm
+                      isha: 7:05 pm
+                      asr_hanafi: 4:08 pm
+                      hijri_date: '1448-07-02'
+                      imsak: 5:45 am
+                      iftar: 5:44 pm
+                    status_valid: 1
+                    status_code: 1
+                    status_description: Success.
+                    prayer_method_id: karachi-hanafi
+                    timezone_name: Asia/Karachi
+                    hijri: '1448-07-02'
+                ramadan_period:
+                  summary: Makkah, ramadan period (items cut to 2 of 29 here)
+                  value:
+                    title: ''
+                    query: 21.4225,39.8262
+                    for: ramadan
+                    method: 6
+                    prayer_method_name: Umm Al-Qura University, Makkah
+                    daylight: '0'
+                    timezone: '3'
+                    map_image: https://maps.google.com/maps/api/staticmap?center=21.422500,39.826200&sensor=false&zoom=13&size=300x300
+                    sealevel: '333'
+                    today_weather:
+                      pressure: 981
+                      temperature: '24'
+                    link: http://muslimsalat.com/21.4225%2C39.8262
+                    qibla_direction: '156.75'
+                    latitude: '21.422500'
+                    longitude: '39.826200'
+                    address: Makkah, Mecca Region, Saudi Arabia
+                    city: Makkah
+                    state: Mecca Region
+                    postal_code: ''
+                    country: Saudi Arabia
+                    country_code: SA
+                    items:
+                    - date_for: 2027-2-8
+                      fajr: 5:38 am
+                      shurooq: 6:55 am
+                      dhuhr: 12:35 pm
+                      asr: 3:50 pm
+                      maghrib: 6:15 pm
+                      isha: 8:15 pm
+                      asr_hanafi: 4:38 pm
+                      hijri_date: '1448-09-01'
+                      imsak: 5:28 am
+                      iftar: 6:15 pm
+                    - date_for: 2027-2-9
+                      fajr: 5:37 am
+                      shurooq: 6:55 am
+                      dhuhr: 12:35 pm
+                      asr: 3:50 pm
+                      maghrib: 6:15 pm
+                      isha: 8:15 pm
+                      asr_hanafi: 4:39 pm
+                      hijri_date: '1448-09-02'
+                      imsak: 5:27 am
+                      iftar: 6:15 pm
+                    status_valid: 1
+                    status_code: 1
+                    status_description: Success.
+                    prayer_method_id: umm-al-qura
+                    timezone_name: Asia/Riyadh
+                    hijri: '1448-09-01'
+                polar:
+                  summary: 'Longyearbyen on 21 June: polar day gives empty strings'
+                  value:
+                    title: ''
+                    query: 78.2232,15.6267
+                    for: daily
+                    method: 5
+                    prayer_method_name: Muslim World League
+                    daylight: '1'
+                    timezone: '1'
+                    map_image: https://maps.google.com/maps/api/staticmap?center=78.223200,15.626700&sensor=false&zoom=13&size=300x300
+                    sealevel: '1'
+                    today_weather:
+                      pressure: 1009
+                      temperature: '-4'
+                    link: http://muslimsalat.com/78.2232%2C15.6267
+                    qibla_direction: '153.24'
+                    latitude: '78.223200'
+                    longitude: '15.626700'
+                    address: Longyearbyen, Svalbard, Svalbard and Jan Mayen
+                    city: Longyearbyen
+                    state: Svalbard
+                    postal_code: ''
+                    country: Svalbard and Jan Mayen
+                    country_code: SJ
+                    items:
+                    - date_for: 2026-6-21
+                      fajr: ''
+                      shurooq: ''
+                      dhuhr: 12:59 pm
+                      asr: 7:08 pm
+                      maghrib: ''
+                      isha: ''
+                      asr_hanafi: 9:21 pm
+                      hijri_date: '1448-01-06'
+                    status_valid: 1
+                    status_code: 1
+                    status_description: Success.
+                    prayer_method_id: mwl
+                    timezone_name: Arctic/Longyearbyen
+                    hijri: '1448-01-06'
+                not_found:
+                  summary: Place not found (still HTTP 200)
+                  value:
+                    title: null
+                    query: zzqxqxnoplace
+                    for: daily
+                    method: Auto Select
+                    prayer_method_name: ''
+                    daylight: false
+                    status_valid: 0
+                    status_code: 0
+                    status_description: Failed.
+                    status_error:
+                      invalid_query: Could not find your searched location, please use different word/location and try again.
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /{location}/{times}/{date}.json:
+    get:
+      tags:
+      - Prayer times
+      operationId: getPrayerTimesFromDate
+      summary: Prayer times starting on a date given in the path
+      description: Same as `/{location}/{times}.json?date=...`, with the date in the path.
+      parameters:
+      - $ref: '#/components/parameters/location'
+      - $ref: '#/components/parameters/times'
+      - name: date
+        in: path
+        required: true
+        description: '`DD-MM-YYYY` or `YYYY-MM-DD`.'
+        schema:
+          type: string
+        example: 25-12-2026
+      - $ref: '#/components/parameters/method'
+      - $ref: '#/components/parameters/asr'
+      - $ref: '#/components/parameters/fajr'
+      - $ref: '#/components/parameters/isha'
+      - $ref: '#/components/parameters/ramadan'
+      - $ref: '#/components/parameters/show_all'
+      - $ref: '#/components/parameters/jsoncallback'
+      - $ref: '#/components/parameters/callback'
+      - $ref: '#/components/parameters/title'
+      responses:
+        '200':
+          description: Prayer times, or a not-found or refused reply. Always check `status_valid` (1 = success). With `jsoncallback`/`callback` the same JSON is wrapped as `name({...});`.
+          headers:
+            X-MuslimSalat-Notice:
+              $ref: '#/components/headers/Notice'
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrayerTimesReply'
+              examples:
+                coordinates_weekly:
+                  summary: lat,lng, weekly
+                  value:
+                    title: ''
+                    query: 51.5074,-0.1278
+                    for: weekly
+                    method: 5
+                    prayer_method_name: Regent's Park Mosque (London Central Mosque)
+                    daylight: '0'
+                    timezone: '0'
+                    map_image: https://maps.google.com/maps/api/staticmap?center=51.507400,-0.127800&sensor=false&zoom=13&size=300x300
+                    sealevel: '25'
+                    today_weather:
+                      pressure: 1017
+                      temperature: '7'
+                    link: http://muslimsalat.com/51.5074%2C-0.1278
+                    qibla_direction: '118.99'
+                    latitude: '51.507400'
+                    longitude: '-0.127800'
+                    address: London, England, United Kingdom
+                    city: London
+                    state: England
+                    postal_code: ''
+                    country: United Kingdom
+                    country_code: GB
+                    items:
+                    - date_for: '2026-12-11'
+                      fajr: 6:11 am
+                      shurooq: 7:53 am
+                      dhuhr: 11:59 am
+                      asr: 1:37 pm
+                      maghrib: 3:54 pm
+                      isha: 5:31 pm
+                      asr_hanafi: 2:07 pm
+                      hijri_date: '1448-07-02'
+                    - date_for: '2026-12-12'
+                      fajr: 6:12 am
+                      shurooq: 7:54 am
+                      dhuhr: 11:59 am
+                      asr: 1:37 pm
+                      maghrib: 3:54 pm
+                      isha: 5:31 pm
+                      asr_hanafi: 2:07 pm
+                      hijri_date: '1448-07-03'
+                    - date_for: '2026-12-13'
+                      fajr: 6:13 am
+                      shurooq: 7:55 am
+                      dhuhr: 12:00 pm
+                      asr: 1:37 pm
+                      maghrib: 3:54 pm
+                      isha: 5:31 pm
+                      asr_hanafi: 2:07 pm
+                      hijri_date: '1448-07-04'
+                    - date_for: '2026-12-14'
+                      fajr: 6:14 am
+                      shurooq: 7:56 am
+                      dhuhr: 12:00 pm
+                      asr: 1:37 pm
+                      maghrib: 3:54 pm
+                      isha: 5:31 pm
+                      asr_hanafi: 2:07 pm
+                      hijri_date: '1448-07-05'
+                    - date_for: '2026-12-15'
+                      fajr: 6:15 am
+                      shurooq: 7:57 am
+                      dhuhr: 12:01 pm
+                      asr: 1:37 pm
+                      maghrib: 3:54 pm
+                      isha: 5:31 pm
+                      asr_hanafi: 2:07 pm
+                      hijri_date: '1448-07-06'
+                    - date_for: '2026-12-16'
+                      fajr: 6:16 am
+                      shurooq: 7:58 am
+                      dhuhr: 12:01 pm
+                      asr: 1:38 pm
+                      maghrib: 3:55 pm
+                      isha: 5:32 pm
+                      asr_hanafi: 2:07 pm
+                      hijri_date: '1448-07-07'
+                    - date_for: '2026-12-17'
+                      fajr: 6:17 am
+                      shurooq: 7:58 am
+                      dhuhr: 12:02 pm
+                      asr: 1:38 pm
+                      maghrib: 3:55 pm
+                      isha: 5:32 pm
+                      asr_hanafi: 2:08 pm
+                      hijri_date: '1448-07-08'
+                    status_valid: 1
+                    status_code: 1
+                    status_description: Success.
+                    prayer_method_id: regents-park
+                    timezone_name: Europe/London
+                    hijri: '1448-07-02'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /daily.json:
+    get:
+      tags:
+      - Prayer times
+      operationId: getPrayerTimesByCallerIp
+      summary: Today's prayer times for the caller's IP location
+      description: 'No place in the path: the place is guessed from the caller''s IP address (DB-IP). Called from a server, this gives the server''s location, not the user''s. Prefer sending a place or `lat,lng`.'
+      parameters:
+      - $ref: '#/components/parameters/date'
+      - $ref: '#/components/parameters/method'
+      - $ref: '#/components/parameters/asr'
+      - $ref: '#/components/parameters/fajr'
+      - $ref: '#/components/parameters/isha'
+      - $ref: '#/components/parameters/ramadan'
+      - $ref: '#/components/parameters/show_all'
+      - $ref: '#/components/parameters/jsoncallback'
+      - $ref: '#/components/parameters/callback'
+      - $ref: '#/components/parameters/title'
+      responses:
+        '200':
+          description: Prayer times, or a not-found or refused reply. Always check `status_valid` (1 = success). With `jsoncallback`/`callback` the same JSON is wrapped as `name({...});`.
+          headers:
+            X-MuslimSalat-Notice:
+              $ref: '#/components/headers/Notice'
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrayerTimesReply'
+              examples:
+                london:
+                  summary: 'London, daily (local timetable: Regent''s Park Mosque)'
+                  value:
+                    title: ''
+                    query: london
+                    for: daily
+                    method: 5
+                    prayer_method_name: Regent's Park Mosque (London Central Mosque)
+                    daylight: '0'
+                    timezone: '0'
+                    map_image: https://maps.google.com/maps/api/staticmap?center=51.508129,-0.128005&sensor=false&zoom=13&size=300x300
+                    sealevel: '25'
+                    today_weather:
+                      pressure: 1017
+                      temperature: '7'
+                    link: http://muslimsalat.com/london
+                    qibla_direction: '118.99'
+                    latitude: '51.508129'
+                    longitude: '-0.128005'
+                    address: London, UK
+                    city: London
+                    state: ''
+                    postal_code: ''
+                    country: UK
+                    country_code: GB
+                    items:
+                    - date_for: '2026-12-11'
+                      fajr: 6:11 am
+                      shurooq: 7:53 am
+                      dhuhr: 11:59 am
+                      asr: 1:37 pm
+                      maghrib: 3:54 pm
+                      isha: 5:31 pm
+                      asr_hanafi: 2:07 pm
+                      hijri_date: '1448-07-02'
+                    status_valid: 1
+                    status_code: 1
+                    status_description: Success.
+                    prayer_method_id: regents-park
+                    timezone_name: Europe/London
+                    hijri: '1448-07-02'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /{location}/{times}.ics:
+    get:
+      tags:
+      - Calendar feeds
+      operationId: getCalendarFeed
+      summary: iCalendar feed of prayer times
+      description: One event per prayer, lasting from its start until just before the next (Friday's Dhuhr is named Jumu'ah); on Ramadan days, or with `ramadan=1`, also "Suhoor ends" and "Iftar". Subscribe with `webcal://muslimsalat.com/{location}/monthly.ics`; calendar apps refresh it about every 12 hours. `daily` gives the monthly feed; `monthly` without a date covers at least 40 days. An unknown place returns an empty calendar. Calendar apps cannot send headers, so put a key in `?key=` if you use one.
+      parameters:
+      - $ref: '#/components/parameters/location'
+      - $ref: '#/components/parameters/times'
+      - $ref: '#/components/parameters/alert'
+      - $ref: '#/components/parameters/date'
+      - $ref: '#/components/parameters/method'
+      - $ref: '#/components/parameters/asr'
+      - $ref: '#/components/parameters/ramadan'
+      responses:
+        '200':
+          description: An iCalendar (RFC 5545) file.
+          content:
+            text/calendar:
+              schema:
+                type: string
+              examples:
+                weekly_alert_10:
+                  summary: weekly.ics?alert=10 (first event only)
+                  value: |
+                    BEGIN:VCALENDAR
+                    VERSION:2.0
+                    PRODID:-//MuslimSalat.com//Prayer Times//EN
+                    METHOD:PUBLISH
+                    X-FROM-URL:http://muslimsalat.com/51.5074%2C-0.1278.ics
+                    X-WR-RELCALID:MuslimSalat
+                    X-WR-CALNAME:MuslimSalat
+                    X-WR-TIMEZONE:Europe/London
+                    REFRESH-INTERVAL;VALUE=DURATION:PT12H
+                    X-PUBLISHED-TTL:PT12H
+                    BEGIN:VEVENT
+                    UID:c29207927f0e82d157cdbfb221c01214@muslimsalat.com
+                    DTSTAMP:20261211T153007Z
+                    DTSTART:20261211T061100Z
+                    DTEND:20261211T075200Z
+                    SUMMARY:Fajr
+                    DESCRIPTION:Fajr time ends at sunrise.
+                    BEGIN:VALARM
+                    ACTION:DISPLAY
+                    DESCRIPTION:Fajr
+                    TRIGGER:-PT10M
+                    END:VALARM
+                    END:VEVENT
+                    ...
+                    END:VCALENDAR
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /{location}/{period}.pdf:
+    get:
+      tags:
+      - Calendar feeds
+      operationId: getPrintableCalendar
+      summary: Printable one-page PDF timetable
+      description: 'A month or Ramadan timetable on one A4 (or Letter) page. Usually answered with a 302 redirect to a stored copy on cdn.muslimsalat.com; follow redirects. Printing is rate-limited: when busy the server may answer with a preview page and `Retry-After`.'
+      parameters:
+      - $ref: '#/components/parameters/location'
+      - name: period
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+          - monthly
+          - ramadan
+        example: monthly
+      - name: design
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - astrolabe
+          - illuminated
+          - night
+          - wall
+      - name: paper
+        in: query
+        required: false
+        description: Default A4.
+        schema:
+          type: string
+          enum:
+          - letter
+      - $ref: '#/components/parameters/date'
+      - $ref: '#/components/parameters/method'
+      - $ref: '#/components/parameters/asr'
+      responses:
+        '200':
+          description: The PDF; or an HTML page when the place is not found or printing is busy.
+          content:
+            application/pdf:
+              schema:
+                type: string
+                contentMediaType: application/pdf
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirect to the stored PDF on cdn.muslimsalat.com.
+          headers:
+            Location:
+              schema:
+                type: string
+                format: uri
+  /api/methods.json:
+    get:
+      tags:
+      - Methods
+      operationId: listMethods
+      summary: List calculation methods and local timetables
+      description: 'Every id accepted by `method=`: the standard methods (MWL, ISNA, Umm al-Qura, Karachi, Egypt, Tehran, Jafari, Diyanet, JAKIM, MUIS, Kemenag and others) and local mosque timetables, 67 in December 2026, with their settings in plain words.'
+      security:
+      - {}
+      responses:
+        '200':
+          description: The methods, sorted by id.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Method'
+              examples:
+                first_two:
+                  summary: First two entries
+                  value:
+                  - id: acju-lk
+                    name: All Ceylon Jamiyyathul Ulama
+                    verified: true
+                    settings:
+                    - label: Fajr
+                      value: 20.1° below the horizon
+                    - label: Isha
+                      value: 18.8° below the horizon
+                    - label: Asr
+                      value: one shadow length (Shafi, Maliki, Hanbali)
+                    - label: Minute adjustments
+                      value: Fajr +1, Dhuhr +1, Asr +1, Maghrib +1, Isha -3 (minutes)
+                    - label: Rounding
+                      value: up to the next minute
+                    - label: Short summer nights
+                      value: no further than the middle of the night
+                  - id: adams-center
+                    name: ADAMS Center, Sterling VA (FCNA 15°)
+                    verified: true
+                    settings:
+                    - label: Fajr
+                      value: 15.2° below the horizon
+                    - label: Isha
+                      value: 15° below the horizon
+                    - label: Asr
+                      value: one shadow length (Shafi, Maliki, Hanbali)
+                    - label: Minute adjustments
+                      value: Fajr -1, Sunrise -2, Dhuhr +2, Asr +2, Maghrib +2, Isha +2 (minutes)
+                    - label: Rounding
+                      value: to the nearest minute
+                    - label: Short summer nights
+                      value: no further than the middle of the night
+  /qibla_compass/{size}/{degrees}.png:
+    get:
+      tags:
+      - Qibla
+      operationId: getQiblaCompassImage
+      summary: Qibla compass image
+      description: A compass pointing at `degrees` clockwise from north (use `qibla_direction` from a prayer-times reply). `.gif` and `.jpg` also work. No key needed; images are cached for 30 days.
+      security:
+      - {}
+      parameters:
+      - name: size
+        in: path
+        required: true
+        description: Width and height in pixels, 50-600 (clamped).
+        schema:
+          type: integer
+          minimum: 50
+          maximum: 600
+        example: 200
+      - name: degrees
+        in: path
+        required: true
+        description: Bearing from true north.
+        schema:
+          type: number
+        example: 118.99
+      - name: style
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - classic
+          - astrolabe
+          - enamel
+          - silver
+          default: classic
+      responses:
+        '200':
+          description: PNG image.
+          content:
+            image/png:
+              schema:
+                type: string
+                contentMediaType: image/png
+        '404':
+          description: Not a compass address (bad size or degrees).
+  /qibla_compass/{size}/{degrees}.svg:
+    get:
+      tags:
+      - Qibla
+      operationId: getQiblaCompassSvg
+      summary: Animated Qibla compass (SVG, astrolabe style)
+      security:
+      - {}
+      parameters:
+      - name: size
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 50
+          maximum: 600
+        example: 200
+      - name: degrees
+        in: path
+        required: true
+        schema:
+          type: number
+        example: 118.99
+      responses:
+        '200':
+          description: SVG image.
+          content:
+            image/svg+xml:
+              schema:
+                type: string
+        '404':
+          description: Not a compass address, or a style other than astrolabe.
+  /code/qibla:
+    get:
+      tags:
+      - Qibla
+      operationId: getQiblaFinderPage
+      summary: Live Qibla finder page for an iframe
+      description: An HTML page that shows the Qibla for a city and, on a phone, follows the phone's compass (corrected with the World Magnetic Model).
+      security:
+      - {}
+      parameters:
+      - name: city
+        in: query
+        required: true
+        schema:
+          type: string
+        example: london
+      responses:
+        '200':
+          description: HTML page.
+          content:
+            text/html:
+              schema:
+                type: string
+  /v1/key/check:
+    get:
+      tags:
+      - Keys
+      operationId: checkApiKey
+      summary: Check an API key
+      description: Answers 200 `{"valid":true}` for a real MuslimSalat key allowed from the caller's site or IP. Data endpoints treat a wrong key like no key, so this is the only call that tells you a key is wrong. Also at `/key/check`.
+      security:
+      - ApiKeyHeader: []
+      - ApiKeyQuery: []
+      responses:
+        '200':
+          description: The key is valid.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  valid:
+                    type: boolean
+              example:
+                valid: true
+        '400':
+          description: Malformed key (e.g. shorter than 16 characters).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayError'
+        '401':
+          description: Missing or unknown key.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayError'
+        '403':
+          description: Disabled key, a key not made for MuslimSalat, or a site or IP the key is not allowed from.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayError'
+components:
+  securitySchemes:
+    ApiKeyHeader:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: Free key from https://docs.globalquran.com/keys?for=salat. Optional for existing callers, requested for new apps and sites.
+    ApiKeyQuery:
+      type: apiKey
+      in: query
+      name: key
+      description: The same key as a query parameter (`apikey` also works). Use this for calendar subscriptions and JSONP.
+  parameters:
+    location:
+      name: location
+      in: path
+      required: true
+      description: 'A place name ("london", "new york", "makkah") or coordinates as `lat,lng` in decimal degrees ("51.5074,-0.1278"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place ("Birmingham, AL, United States" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.'
+      schema:
+        type: string
+      example: 51.5074,-0.1278
+    times:
+      name: times
+      in: path
+      required: true
+      description: 'Period: `daily` (1 day), `weekly` (7 days), `monthly` (from the date to the month''s end; 7 more days are added when 3 or fewer remain), `yearly` (from the date to 31 December), `ramadan` (the whole Ramadan month that holds or follows the date).'
+      schema:
+        type: string
+        enum:
+        - daily
+        - weekly
+        - monthly
+        - yearly
+        - ramadan
+      example: weekly
+    date:
+      name: date
+      in: query
+      required: false
+      description: 'First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.'
+      schema:
+        type: string
+      example: '2026-12-28'
+    method:
+      name: method
+      in: query
+      required: false
+      description: A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.
+      schema:
+        type: string
+      example: isna
+    asr:
+      name: asr
+      in: query
+      required: false
+      description: 'School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable''s own.'
+      schema:
+        type: string
+        enum:
+        - hanafi
+        - shafi
+    fajr:
+      name: fajr
+      in: query
+      required: false
+      description: Your own Fajr angle in degrees below the horizon, e.g. `18`.
+      schema:
+        type: string
+    isha:
+      name: isha
+      in: query
+      required: false
+      description: Your own Isha angle (`17`) or minutes after Maghrib (`90min`).
+      schema:
+        type: string
+    ramadan:
+      name: ramadan
+      in: query
+      required: false
+      description: '`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days).'
+      schema:
+        type: string
+        enum:
+        - '1'
+        - 'true'
+    show_all:
+      name: show_all
+      in: query
+      required: false
+      allowEmptyValue: true
+      description: When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.
+      schema:
+        type: string
+    jsoncallback:
+      name: jsoncallback
+      in: query
+      required: false
+      description: 'JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).'
+      schema:
+        type: string
+        pattern: ^[A-Za-z_$][A-Za-z0-9_$.]*$
+    callback:
+      name: callback
+      in: query
+      required: false
+      description: Same as `jsoncallback`.
+      schema:
+        type: string
+    title:
+      name: title
+      in: query
+      required: false
+      description: Echoed back in the `title` field.
+      schema:
+        type: string
+    alert:
+      name: alert
+      in: query
+      required: false
+      description: 'Add an alarm to each event this many minutes before it (0 = at the time, up to 120). Default: no alarms.'
+      schema:
+        type: integer
+        minimum: 0
+        maximum: 120
+      example: 10
+  headers:
+    Notice:
+      description: 'Sent to some callers without a key: a request to add a free key.'
+      schema:
+        type: string
+    CacheControl:
+      description: Valid until the next 00:00 UTC, e.g. `must-revalidate max-age=30611`.
+      schema:
+        type: string
+    ETag:
+      schema:
+        type: string
+  responses:
+    NotModified:
+      description: Not modified since `If-Modified-Since` (same UTC day).
+    TooManyRequests:
+      description: Rate limit for the key or caller exceeded; retry later.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GatewayError'
+  schemas:
+    PrayerTimesReply:
+      oneOf:
+      - $ref: '#/components/schemas/PrayerTimes'
+      - $ref: '#/components/schemas/PlaceNotFound'
+      - $ref: '#/components/schemas/Refused'
+    PrayerTimes:
+      type: object
+      description: Prayer times for a place that was found (`status_valid` 1). Field order and string/number types are kept from the 2012 API for compatibility; fields after `status_description` were added later.
+      required:
+      - title
+      - query
+      - for
+      - method
+      - prayer_method_name
+      - daylight
+      - timezone
+      - latitude
+      - longitude
+      - address
+      - country_code
+      - items
+      - status_valid
+      - status_code
+      - status_description
+      - prayer_method_id
+      - timezone_name
+      properties:
+        title:
+          type: string
+          description: The `title` query parameter echoed back (empty by default).
+        query:
+          type:
+          - string
+          - 'null'
+          description: The place as asked; null when the place came from the caller's IP.
+        for:
+          type: string
+          enum:
+          - daily
+          - weekly
+          - monthly
+          - yearly
+          - ramadan
+        method:
+          type: integer
+          minimum: 1
+          maximum: 7
+          description: Nearest legacy method number (1-7), kept for old clients. Use `prayer_method_id` for the timetable actually used.
+        prayer_method_name:
+          type: string
+          description: Name of the timetable or method used, e.g. the local mosque.
+        daylight:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          description: '"1" when daylight saving time is in effect on the first day returned. All times already include it.'
+        timezone:
+          type: string
+          description: Standard (non-DST) UTC offset in hours, e.g. "0", "-5", "5.5".
+        map_image:
+          type: string
+          description: Legacy Google Static Maps URL for the place (Google may require its own key to show it).
+        sealevel:
+          type: string
+          description: Elevation in metres.
+        today_weather:
+          type: object
+          description: Current weather from Open-Meteo.com; both values may be null.
+          properties:
+            pressure:
+              type:
+              - integer
+              - 'null'
+              description: Air pressure, hPa.
+            temperature:
+              type:
+              - string
+              - 'null'
+              description: Temperature, degrees Celsius, as a string.
+        link:
+          type: string
+          description: Legacy link to the place's page.
+        qibla_direction:
+          type: string
+          description: Qibla bearing in degrees clockwise from true north, two decimals.
+        latitude:
+          type: string
+          description: Decimal degrees, six decimals.
+        longitude:
+          type: string
+          description: Decimal degrees, six decimals.
+        address:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        postal_code:
+          type: string
+          description: Always empty; kept for compatibility.
+        country:
+          type: string
+        country_code:
+          type: string
+          description: ISO 3166-1 alpha-2.
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PrayerDay'
+        status_valid:
+          type: integer
+          const: 1
+        status_code:
+          type: integer
+          const: 1
+        status_description:
+          type: string
+          const: Success.
+        prayer_method_id:
+          type: string
+          description: Id of the timetable used (see `/api/methods.json`), e.g. `regents-park`, `isna`.
+        timezone_name:
+          type: string
+          description: IANA time zone of the place, e.g. `Europe/London`. All times are local to it.
+        hijri:
+          type: string
+          description: Hijri date of the first day returned.
+        notice:
+          type: string
+          description: Only for callers without an API key that the service asks to add one. Same text as the `X-MuslimSalat-Notice` header.
+    PrayerDay:
+      type: object
+      description: One day of prayer times.
+      required:
+      - date_for
+      - fajr
+      - shurooq
+      - dhuhr
+      - asr
+      - maghrib
+      - isha
+      - asr_hanafi
+      - hijri_date
+      properties:
+        date_for:
+          type: string
+          description: Gregorian date as Y-M-D with no zero padding, e.g. "2026-12-6".
+          pattern: ^\d{4}-\d{1,2}-\d{1,2}$
+          examples:
+          - '2026-12-11'
+        fajr:
+          type: string
+          description: Local time at the place, 12-hour text such as "6:05 am" (hour not zero-padded). An empty string when the time does not exist that day (polar summer or winter, when the sun does not reach the angle the timetable needs).
+          examples:
+          - 6:11 am
+        shurooq:
+          type: string
+          description: Sunrise. Local time at the place, 12-hour text such as "6:05 am" (hour not zero-padded). An empty string when the time does not exist that day (polar summer or winter, when the sun does not reach the angle the timetable needs).
+          examples:
+          - 7:53 am
+        dhuhr:
+          type: string
+          description: Local time at the place, 12-hour text such as "6:05 am" (hour not zero-padded). An empty string when the time does not exist that day (polar summer or winter, when the sun does not reach the angle the timetable needs).
+          examples:
+          - 11:59 am
+        asr:
+          type: string
+          description: Asr by the timetable's school, or by `asr=` when given. Local time at the place, 12-hour text such as "6:05 am" (hour not zero-padded). An empty string when the time does not exist that day (polar summer or winter, when the sun does not reach the angle the timetable needs).
+          examples:
+          - 1:37 pm
+        maghrib:
+          type: string
+          description: Local time at the place, 12-hour text such as "6:05 am" (hour not zero-padded). An empty string when the time does not exist that day (polar summer or winter, when the sun does not reach the angle the timetable needs).
+          examples:
+          - 3:54 pm
+        isha:
+          type: string
+          description: Local time at the place, 12-hour text such as "6:05 am" (hour not zero-padded). An empty string when the time does not exist that day (polar summer or winter, when the sun does not reach the angle the timetable needs).
+          examples:
+          - 5:31 pm
+        asr_hanafi:
+          type: string
+          description: Asr by the Hanafi rule (two shadow lengths), always present. Local time at the place, 12-hour text such as "6:05 am" (hour not zero-padded). An empty string when the time does not exist that day (polar summer or winter, when the sun does not reach the angle the timetable needs).
+          examples:
+          - 2:07 pm
+        hijri_date:
+          type: string
+          description: Hijri date YYYY-MM-DD, by the country's own calendar rule. Calculated; local moon sighting can differ by a day.
+          examples:
+          - '1448-07-02'
+        imsak:
+          type: string
+          description: End of suhoor. Present on Ramadan days, or on every day with `ramadan=1`. Equals `fajr` in most countries; earlier where local practice says so (10 minutes in Saudi Arabia).
+          examples:
+          - 5:28 am
+        iftar:
+          type: string
+          description: Iftar (equals `maghrib`). Present on Ramadan days, or on every day with `ramadan=1`.
+          examples:
+          - 6:15 pm
+    PlaceNotFound:
+      type: object
+      description: The place could not be found. Sent with HTTP 200; check `status_valid`.
+      required:
+      - status_valid
+      - status_code
+      - status_description
+      properties:
+        title:
+          type: 'null'
+        query:
+          type:
+          - string
+          - 'null'
+        for:
+          type: string
+        method:
+          type: string
+          description: '"Auto Select", or the legacy number sent, as a string.'
+        prayer_method_name:
+          type: string
+        daylight:
+          type: boolean
+          const: false
+        status_valid:
+          type: integer
+          const: 0
+        status_code:
+          type: integer
+          const: 0
+        status_description:
+          type: string
+          const: Failed.
+        status_error:
+          type: object
+          properties:
+            invalid_query:
+              type: string
+    Refused:
+      type: object
+      description: 'The request was refused (HTTP 200, no JSONP wrapper): `status_code` 11 means an API key is required for this new caller; 10 means the application has been blocked.'
+      required:
+      - status
+      - status_code
+      - reason
+      properties:
+        status:
+          type: boolean
+          const: false
+        status_code:
+          type: integer
+          enum:
+          - 10
+          - 11
+        reason:
+          type: string
+        key_signup_url:
+          type: string
+          format: uri
+          description: Where to get a free key (status_code 11 only).
+    Method:
+      type: object
+      required:
+      - id
+      - name
+      - verified
+      - settings
+      properties:
+        id:
+          type: string
+          description: Pass as `method=`.
+        name:
+          type: string
+        verified:
+          type: boolean
+          description: True when checked against a published timetable.
+        settings:
+          type: array
+          description: The method's settings in plain words.
+          items:
+            type: object
+            required:
+            - label
+            - value
+            properties:
+              label:
+                type: string
+              value:
+                type: string
+    GatewayError:
+      type: object
+      description: Error from the API key gateway.
+      properties:
+        status:
+          type: string
+        error:
+          type: string
+        code:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        request_id:
+          type: string

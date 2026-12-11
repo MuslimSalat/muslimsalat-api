@@ -1,0 +1,3558 @@
+{
+  "item": [
+    {
+      "name": "Prayer times",
+      "description": "Daily to yearly prayer times as JSON or JSONP.",
+      "item": [
+        {
+          "id": "988be972-4873-4e97-817c-42b42cdbc36c",
+          "name": "Today's prayer times for a place",
+          "request": {
+            "name": "Today's prayer times for a place",
+            "description": {
+              "content": "Short form of `/{location}/daily.json`.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "{{location}}.json"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                    "type": "text/plain"
+                  },
+                  "key": "date",
+                  "value": "2026-12-28"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                    "type": "text/plain"
+                  },
+                  "key": "method",
+                  "value": "isna"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                    "type": "text/plain"
+                  },
+                  "key": "asr",
+                  "value": "shafi"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                    "type": "text/plain"
+                  },
+                  "key": "fajr",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                    "type": "text/plain"
+                  },
+                  "key": "isha",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                    "type": "text/plain"
+                  },
+                  "key": "ramadan",
+                  "value": "true"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                    "type": "text/plain"
+                  },
+                  "key": "show_all",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                    "type": "text/plain"
+                  },
+                  "key": "jsoncallback",
+                  "value": "MwZHTR5M"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Same as `jsoncallback`.",
+                    "type": "text/plain"
+                  },
+                  "key": "callback",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Echoed back in the `title` field.",
+                    "type": "text/plain"
+                  },
+                  "key": "title",
+                  "value": "string"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "99b68d20-9261-4000-89b2-72fee2eca86c",
+              "name": "Prayer times, or a not-found or refused reply. Always check `status_valid` (1 = success). With `jsoncallback`/`callback` the same JSON is wrapped as `name({...});`.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "{{location}}.json"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                        "type": "text/plain"
+                      },
+                      "key": "date",
+                      "value": "2026-12-28"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                        "type": "text/plain"
+                      },
+                      "key": "fajr",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                        "type": "text/plain"
+                      },
+                      "key": "isha",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                        "type": "text/plain"
+                      },
+                      "key": "ramadan",
+                      "value": "true"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                        "type": "text/plain"
+                      },
+                      "key": "show_all",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                        "type": "text/plain"
+                      },
+                      "key": "jsoncallback",
+                      "value": "MwZHTR5M"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Same as `jsoncallback`.",
+                        "type": "text/plain"
+                      },
+                      "key": "callback",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Echoed back in the `title` field.",
+                        "type": "text/plain"
+                      },
+                      "key": "title",
+                      "value": "string"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Sent to some callers without a key: a request to add a free key.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-MuslimSalat-Notice",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Valid until the next 00:00 UTC, e.g. `must-revalidate max-age=30611`.",
+                    "type": "text/plain"
+                  },
+                  "key": "Cache-Control",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "ETag",
+                  "value": "string"
+                }
+              ],
+              "body": "{\n  \"title\": \"\",\n  \"query\": \"london\",\n  \"for\": \"daily\",\n  \"method\": 5,\n  \"prayer_method_name\": \"Regent's Park Mosque (London Central Mosque)\",\n  \"daylight\": \"0\",\n  \"timezone\": \"0\",\n  \"map_image\": \"https://maps.google.com/maps/api/staticmap?center=51.508129,-0.128005&sensor=false&zoom=13&size=300x300\",\n  \"sealevel\": \"25\",\n  \"today_weather\": {\n    \"pressure\": 1017,\n    \"temperature\": \"7\"\n  },\n  \"link\": \"http://muslimsalat.com/london\",\n  \"qibla_direction\": \"118.99\",\n  \"latitude\": \"51.508129\",\n  \"longitude\": \"-0.128005\",\n  \"address\": \"London, UK\",\n  \"city\": \"London\",\n  \"state\": \"\",\n  \"postal_code\": \"\",\n  \"country\": \"UK\",\n  \"country_code\": \"GB\",\n  \"items\": [\n    {\n      \"date_for\": \"2026-12-11\",\n      \"fajr\": \"6:11 am\",\n      \"shurooq\": \"7:53 am\",\n      \"dhuhr\": \"11:59 am\",\n      \"asr\": \"1:37 pm\",\n      \"maghrib\": \"3:54 pm\",\n      \"isha\": \"5:31 pm\",\n      \"asr_hanafi\": \"2:07 pm\",\n      \"hijri_date\": \"1448-07-02\"\n    }\n  ],\n  \"status_valid\": 1,\n  \"status_code\": 1,\n  \"status_description\": \"Success.\",\n  \"prayer_method_id\": \"regents-park\",\n  \"timezone_name\": \"Europe/London\",\n  \"hijri\": \"1448-07-02\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "05943df9-c88e-49ea-8590-c04a0bff0ab8",
+              "name": "Not modified since `If-Modified-Since` (same UTC day).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "{{location}}.json"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                        "type": "text/plain"
+                      },
+                      "key": "date",
+                      "value": "2026-12-28"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                        "type": "text/plain"
+                      },
+                      "key": "fajr",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                        "type": "text/plain"
+                      },
+                      "key": "isha",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                        "type": "text/plain"
+                      },
+                      "key": "ramadan",
+                      "value": "true"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                        "type": "text/plain"
+                      },
+                      "key": "show_all",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                        "type": "text/plain"
+                      },
+                      "key": "jsoncallback",
+                      "value": "MwZHTR5M"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Same as `jsoncallback`.",
+                        "type": "text/plain"
+                      },
+                      "key": "callback",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Echoed back in the `title` field.",
+                        "type": "text/plain"
+                      },
+                      "key": "title",
+                      "value": "string"
+                    }
+                  ],
+                  "variable": []
+                },
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Not Modified",
+              "code": 304,
+              "header": [],
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "64b7ef88-bf9f-4142-b2c6-0d5f08c44d42",
+              "name": "Rate limit for the key or caller exceeded; retry later.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "{{location}}.json"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                        "type": "text/plain"
+                      },
+                      "key": "date",
+                      "value": "2026-12-28"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                        "type": "text/plain"
+                      },
+                      "key": "fajr",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                        "type": "text/plain"
+                      },
+                      "key": "isha",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                        "type": "text/plain"
+                      },
+                      "key": "ramadan",
+                      "value": "true"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                        "type": "text/plain"
+                      },
+                      "key": "show_all",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                        "type": "text/plain"
+                      },
+                      "key": "jsoncallback",
+                      "value": "MwZHTR5M"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Same as `jsoncallback`.",
+                        "type": "text/plain"
+                      },
+                      "key": "callback",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Echoed back in the `title` field.",
+                        "type": "text/plain"
+                      },
+                      "key": "title",
+                      "value": "string"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"string\",\n  \"error\": \"string\",\n  \"code\": \"string\",\n  \"timestamp\": \"1988-02-08T18:06:33.222Z\",\n  \"request_id\": \"string\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "c497d44f-1f6c-496c-9dbb-676728f01c14",
+          "name": "Prayer times for a place over a day, week, month, year or Ramadan",
+          "request": {
+            "name": "Prayer times for a place over a day, week, month, year or Ramadan",
+            "description": {
+              "content": "Returns the timetable the place's local mosque or authority follows unless `method`, `asr`, `fajr` or `isha` is given. All times are local to `timezone_name`, with daylight saving applied on each day.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                ":location",
+                "{{times}}.json"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                    "type": "text/plain"
+                  },
+                  "key": "date",
+                  "value": "2026-12-28"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                    "type": "text/plain"
+                  },
+                  "key": "method",
+                  "value": "isna"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                    "type": "text/plain"
+                  },
+                  "key": "asr",
+                  "value": "shafi"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                    "type": "text/plain"
+                  },
+                  "key": "fajr",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                    "type": "text/plain"
+                  },
+                  "key": "isha",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                    "type": "text/plain"
+                  },
+                  "key": "ramadan",
+                  "value": "true"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                    "type": "text/plain"
+                  },
+                  "key": "show_all",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                    "type": "text/plain"
+                  },
+                  "key": "jsoncallback",
+                  "value": "MwZHTR5M"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Same as `jsoncallback`.",
+                    "type": "text/plain"
+                  },
+                  "key": "callback",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Echoed back in the `title` field.",
+                    "type": "text/plain"
+                  },
+                  "key": "title",
+                  "value": "string"
+                }
+              ],
+              "variable": [
+                {
+                  "type": "any",
+                  "value": "51.5074,-0.1278",
+                  "key": "location",
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) A place name (\"london\", \"new york\", \"makkah\") or coordinates as `lat,lng` in decimal degrees (\"51.5074,-0.1278\"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place (\"Birmingham, AL, United States\" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.",
+                    "type": "text/plain"
+                  }
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "7e000c16-366f-4495-a53d-8e64f8f66bd3",
+              "name": "Prayer times, or a not-found or refused reply. Always check `status_valid` (1 = success). With `jsoncallback`/`callback` the same JSON is wrapped as `name({...});`.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    ":location",
+                    "{{times}}.json"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                        "type": "text/plain"
+                      },
+                      "key": "date",
+                      "value": "2026-12-28"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                        "type": "text/plain"
+                      },
+                      "key": "fajr",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                        "type": "text/plain"
+                      },
+                      "key": "isha",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                        "type": "text/plain"
+                      },
+                      "key": "ramadan",
+                      "value": "true"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                        "type": "text/plain"
+                      },
+                      "key": "show_all",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                        "type": "text/plain"
+                      },
+                      "key": "jsoncallback",
+                      "value": "MwZHTR5M"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Same as `jsoncallback`.",
+                        "type": "text/plain"
+                      },
+                      "key": "callback",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Echoed back in the `title` field.",
+                        "type": "text/plain"
+                      },
+                      "key": "title",
+                      "value": "string"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) A place name (\"london\", \"new york\", \"makkah\") or coordinates as `lat,lng` in decimal degrees (\"51.5074,-0.1278\"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place (\"Birmingham, AL, United States\" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "51.5074,-0.1278",
+                      "key": "location"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Sent to some callers without a key: a request to add a free key.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-MuslimSalat-Notice",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Valid until the next 00:00 UTC, e.g. `must-revalidate max-age=30611`.",
+                    "type": "text/plain"
+                  },
+                  "key": "Cache-Control",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "ETag",
+                  "value": "string"
+                }
+              ],
+              "body": "{\n  \"title\": \"\",\n  \"query\": \"51.5074,-0.1278\",\n  \"for\": \"weekly\",\n  \"method\": 5,\n  \"prayer_method_name\": \"Regent's Park Mosque (London Central Mosque)\",\n  \"daylight\": \"0\",\n  \"timezone\": \"0\",\n  \"map_image\": \"https://maps.google.com/maps/api/staticmap?center=51.507400,-0.127800&sensor=false&zoom=13&size=300x300\",\n  \"sealevel\": \"25\",\n  \"today_weather\": {\n    \"pressure\": 1017,\n    \"temperature\": \"7\"\n  },\n  \"link\": \"http://muslimsalat.com/51.5074%2C-0.1278\",\n  \"qibla_direction\": \"118.99\",\n  \"latitude\": \"51.507400\",\n  \"longitude\": \"-0.127800\",\n  \"address\": \"London, England, United Kingdom\",\n  \"city\": \"London\",\n  \"state\": \"England\",\n  \"postal_code\": \"\",\n  \"country\": \"United Kingdom\",\n  \"country_code\": \"GB\",\n  \"items\": [\n    {\n      \"date_for\": \"2026-12-11\",\n      \"fajr\": \"6:11 am\",\n      \"shurooq\": \"7:53 am\",\n      \"dhuhr\": \"11:59 am\",\n      \"asr\": \"1:37 pm\",\n      \"maghrib\": \"3:54 pm\",\n      \"isha\": \"5:31 pm\",\n      \"asr_hanafi\": \"2:07 pm\",\n      \"hijri_date\": \"1448-07-02\"\n    },\n    {\n      \"date_for\": \"2026-12-12\",\n      \"fajr\": \"6:12 am\",\n      \"shurooq\": \"7:54 am\",\n      \"dhuhr\": \"11:59 am\",\n      \"asr\": \"1:37 pm\",\n      \"maghrib\": \"3:54 pm\",\n      \"isha\": \"5:31 pm\",\n      \"asr_hanafi\": \"2:07 pm\",\n      \"hijri_date\": \"1448-07-03\"\n    },\n    {\n      \"date_for\": \"2026-12-13\",\n      \"fajr\": \"6:13 am\",\n      \"shurooq\": \"7:55 am\",\n      \"dhuhr\": \"12:00 pm\",\n      \"asr\": \"1:37 pm\",\n      \"maghrib\": \"3:54 pm\",\n      \"isha\": \"5:31 pm\",\n      \"asr_hanafi\": \"2:07 pm\",\n      \"hijri_date\": \"1448-07-04\"\n    },\n    {\n      \"date_for\": \"2026-12-14\",\n      \"fajr\": \"6:14 am\",\n      \"shurooq\": \"7:56 am\",\n      \"dhuhr\": \"12:00 pm\",\n      \"asr\": \"1:37 pm\",\n      \"maghrib\": \"3:54 pm\",\n      \"isha\": \"5:31 pm\",\n      \"asr_hanafi\": \"2:07 pm\",\n      \"hijri_date\": \"1448-07-05\"\n    },\n    {\n      \"date_for\": \"2026-12-15\",\n      \"fajr\": \"6:15 am\",\n      \"shurooq\": \"7:57 am\",\n      \"dhuhr\": \"12:01 pm\",\n      \"asr\": \"1:37 pm\",\n      \"maghrib\": \"3:54 pm\",\n      \"isha\": \"5:31 pm\",\n      \"asr_hanafi\": \"2:07 pm\",\n      \"hijri_date\": \"1448-07-06\"\n    },\n    {\n      \"date_for\": \"2026-12-16\",\n      \"fajr\": \"6:16 am\",\n      \"shurooq\": \"7:58 am\",\n      \"dhuhr\": \"12:01 pm\",\n      \"asr\": \"1:38 pm\",\n      \"maghrib\": \"3:55 pm\",\n      \"isha\": \"5:32 pm\",\n      \"asr_hanafi\": \"2:07 pm\",\n      \"hijri_date\": \"1448-07-07\"\n    },\n    {\n      \"date_for\": \"2026-12-17\",\n      \"fajr\": \"6:17 am\",\n      \"shurooq\": \"7:58 am\",\n      \"dhuhr\": \"12:02 pm\",\n      \"asr\": \"1:38 pm\",\n      \"maghrib\": \"3:55 pm\",\n      \"isha\": \"5:32 pm\",\n      \"asr_hanafi\": \"2:08 pm\",\n      \"hijri_date\": \"1448-07-08\"\n    }\n  ],\n  \"status_valid\": 1,\n  \"status_code\": 1,\n  \"status_description\": \"Success.\",\n  \"prayer_method_id\": \"regents-park\",\n  \"timezone_name\": \"Europe/London\",\n  \"hijri\": \"1448-07-02\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "b2d9948e-07f0-4649-a021-0114cd926fa0",
+              "name": "Not modified since `If-Modified-Since` (same UTC day).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    ":location",
+                    "{{times}}.json"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                        "type": "text/plain"
+                      },
+                      "key": "date",
+                      "value": "2026-12-28"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                        "type": "text/plain"
+                      },
+                      "key": "fajr",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                        "type": "text/plain"
+                      },
+                      "key": "isha",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                        "type": "text/plain"
+                      },
+                      "key": "ramadan",
+                      "value": "true"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                        "type": "text/plain"
+                      },
+                      "key": "show_all",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                        "type": "text/plain"
+                      },
+                      "key": "jsoncallback",
+                      "value": "MwZHTR5M"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Same as `jsoncallback`.",
+                        "type": "text/plain"
+                      },
+                      "key": "callback",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Echoed back in the `title` field.",
+                        "type": "text/plain"
+                      },
+                      "key": "title",
+                      "value": "string"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) A place name (\"london\", \"new york\", \"makkah\") or coordinates as `lat,lng` in decimal degrees (\"51.5074,-0.1278\"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place (\"Birmingham, AL, United States\" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "51.5074,-0.1278",
+                      "key": "location"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Not Modified",
+              "code": 304,
+              "header": [],
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "d15e300a-9e4b-4160-b0cb-541144cabf50",
+              "name": "Rate limit for the key or caller exceeded; retry later.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    ":location",
+                    "{{times}}.json"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                        "type": "text/plain"
+                      },
+                      "key": "date",
+                      "value": "2026-12-28"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                        "type": "text/plain"
+                      },
+                      "key": "fajr",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                        "type": "text/plain"
+                      },
+                      "key": "isha",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                        "type": "text/plain"
+                      },
+                      "key": "ramadan",
+                      "value": "true"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                        "type": "text/plain"
+                      },
+                      "key": "show_all",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                        "type": "text/plain"
+                      },
+                      "key": "jsoncallback",
+                      "value": "MwZHTR5M"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Same as `jsoncallback`.",
+                        "type": "text/plain"
+                      },
+                      "key": "callback",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Echoed back in the `title` field.",
+                        "type": "text/plain"
+                      },
+                      "key": "title",
+                      "value": "string"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) A place name (\"london\", \"new york\", \"makkah\") or coordinates as `lat,lng` in decimal degrees (\"51.5074,-0.1278\"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place (\"Birmingham, AL, United States\" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "51.5074,-0.1278",
+                      "key": "location"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"string\",\n  \"error\": \"string\",\n  \"code\": \"string\",\n  \"timestamp\": \"1988-02-08T18:06:33.222Z\",\n  \"request_id\": \"string\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "6841b3a6-75de-4c3d-853f-fd0aaa627d0e",
+          "name": "Prayer times starting on a date given in the path",
+          "request": {
+            "name": "Prayer times starting on a date given in the path",
+            "description": {
+              "content": "Same as `/{location}/{times}.json?date=...`, with the date in the path.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                ":location",
+                ":times",
+                "{{date}}.json"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                    "type": "text/plain"
+                  },
+                  "key": "method",
+                  "value": "isna"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                    "type": "text/plain"
+                  },
+                  "key": "asr",
+                  "value": "shafi"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                    "type": "text/plain"
+                  },
+                  "key": "fajr",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                    "type": "text/plain"
+                  },
+                  "key": "isha",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                    "type": "text/plain"
+                  },
+                  "key": "ramadan",
+                  "value": "true"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                    "type": "text/plain"
+                  },
+                  "key": "show_all",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                    "type": "text/plain"
+                  },
+                  "key": "jsoncallback",
+                  "value": "MwZHTR5M"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Same as `jsoncallback`.",
+                    "type": "text/plain"
+                  },
+                  "key": "callback",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Echoed back in the `title` field.",
+                    "type": "text/plain"
+                  },
+                  "key": "title",
+                  "value": "string"
+                }
+              ],
+              "variable": [
+                {
+                  "type": "any",
+                  "value": "51.5074,-0.1278",
+                  "key": "location",
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) A place name (\"london\", \"new york\", \"makkah\") or coordinates as `lat,lng` in decimal degrees (\"51.5074,-0.1278\"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place (\"Birmingham, AL, United States\" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.",
+                    "type": "text/plain"
+                  }
+                },
+                {
+                  "type": "any",
+                  "value": "weekly",
+                  "key": "times",
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) Period: `daily` (1 day), `weekly` (7 days), `monthly` (from the date to the month's end; 7 more days are added when 3 or fewer remain), `yearly` (from the date to 31 December), `ramadan` (the whole Ramadan month that holds or follows the date). (This can only be one of daily,weekly,monthly,yearly,ramadan)",
+                    "type": "text/plain"
+                  }
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "f6784218-aa4b-412f-8922-70441b00a836",
+              "name": "Prayer times, or a not-found or refused reply. Always check `status_valid` (1 = success). With `jsoncallback`/`callback` the same JSON is wrapped as `name({...});`.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    ":location",
+                    ":times",
+                    "{{date}}.json"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                        "type": "text/plain"
+                      },
+                      "key": "fajr",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                        "type": "text/plain"
+                      },
+                      "key": "isha",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                        "type": "text/plain"
+                      },
+                      "key": "ramadan",
+                      "value": "true"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                        "type": "text/plain"
+                      },
+                      "key": "show_all",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                        "type": "text/plain"
+                      },
+                      "key": "jsoncallback",
+                      "value": "MwZHTR5M"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Same as `jsoncallback`.",
+                        "type": "text/plain"
+                      },
+                      "key": "callback",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Echoed back in the `title` field.",
+                        "type": "text/plain"
+                      },
+                      "key": "title",
+                      "value": "string"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) A place name (\"london\", \"new york\", \"makkah\") or coordinates as `lat,lng` in decimal degrees (\"51.5074,-0.1278\"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place (\"Birmingham, AL, United States\" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "51.5074,-0.1278",
+                      "key": "location"
+                    },
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) Period: `daily` (1 day), `weekly` (7 days), `monthly` (from the date to the month's end; 7 more days are added when 3 or fewer remain), `yearly` (from the date to 31 December), `ramadan` (the whole Ramadan month that holds or follows the date). (This can only be one of daily,weekly,monthly,yearly,ramadan)",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "weekly",
+                      "key": "times"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Sent to some callers without a key: a request to add a free key.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-MuslimSalat-Notice",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Valid until the next 00:00 UTC, e.g. `must-revalidate max-age=30611`.",
+                    "type": "text/plain"
+                  },
+                  "key": "Cache-Control",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "ETag",
+                  "value": "string"
+                }
+              ],
+              "body": "{\n  \"title\": \"\",\n  \"query\": \"51.5074,-0.1278\",\n  \"for\": \"weekly\",\n  \"method\": 5,\n  \"prayer_method_name\": \"Regent's Park Mosque (London Central Mosque)\",\n  \"daylight\": \"0\",\n  \"timezone\": \"0\",\n  \"map_image\": \"https://maps.google.com/maps/api/staticmap?center=51.507400,-0.127800&sensor=false&zoom=13&size=300x300\",\n  \"sealevel\": \"25\",\n  \"today_weather\": {\n    \"pressure\": 1017,\n    \"temperature\": \"7\"\n  },\n  \"link\": \"http://muslimsalat.com/51.5074%2C-0.1278\",\n  \"qibla_direction\": \"118.99\",\n  \"latitude\": \"51.507400\",\n  \"longitude\": \"-0.127800\",\n  \"address\": \"London, England, United Kingdom\",\n  \"city\": \"London\",\n  \"state\": \"England\",\n  \"postal_code\": \"\",\n  \"country\": \"United Kingdom\",\n  \"country_code\": \"GB\",\n  \"items\": [\n    {\n      \"date_for\": \"2026-12-11\",\n      \"fajr\": \"6:11 am\",\n      \"shurooq\": \"7:53 am\",\n      \"dhuhr\": \"11:59 am\",\n      \"asr\": \"1:37 pm\",\n      \"maghrib\": \"3:54 pm\",\n      \"isha\": \"5:31 pm\",\n      \"asr_hanafi\": \"2:07 pm\",\n      \"hijri_date\": \"1448-07-02\"\n    },\n    {\n      \"date_for\": \"2026-12-12\",\n      \"fajr\": \"6:12 am\",\n      \"shurooq\": \"7:54 am\",\n      \"dhuhr\": \"11:59 am\",\n      \"asr\": \"1:37 pm\",\n      \"maghrib\": \"3:54 pm\",\n      \"isha\": \"5:31 pm\",\n      \"asr_hanafi\": \"2:07 pm\",\n      \"hijri_date\": \"1448-07-03\"\n    },\n    {\n      \"date_for\": \"2026-12-13\",\n      \"fajr\": \"6:13 am\",\n      \"shurooq\": \"7:55 am\",\n      \"dhuhr\": \"12:00 pm\",\n      \"asr\": \"1:37 pm\",\n      \"maghrib\": \"3:54 pm\",\n      \"isha\": \"5:31 pm\",\n      \"asr_hanafi\": \"2:07 pm\",\n      \"hijri_date\": \"1448-07-04\"\n    },\n    {\n      \"date_for\": \"2026-12-14\",\n      \"fajr\": \"6:14 am\",\n      \"shurooq\": \"7:56 am\",\n      \"dhuhr\": \"12:00 pm\",\n      \"asr\": \"1:37 pm\",\n      \"maghrib\": \"3:54 pm\",\n      \"isha\": \"5:31 pm\",\n      \"asr_hanafi\": \"2:07 pm\",\n      \"hijri_date\": \"1448-07-05\"\n    },\n    {\n      \"date_for\": \"2026-12-15\",\n      \"fajr\": \"6:15 am\",\n      \"shurooq\": \"7:57 am\",\n      \"dhuhr\": \"12:01 pm\",\n      \"asr\": \"1:37 pm\",\n      \"maghrib\": \"3:54 pm\",\n      \"isha\": \"5:31 pm\",\n      \"asr_hanafi\": \"2:07 pm\",\n      \"hijri_date\": \"1448-07-06\"\n    },\n    {\n      \"date_for\": \"2026-12-16\",\n      \"fajr\": \"6:16 am\",\n      \"shurooq\": \"7:58 am\",\n      \"dhuhr\": \"12:01 pm\",\n      \"asr\": \"1:38 pm\",\n      \"maghrib\": \"3:55 pm\",\n      \"isha\": \"5:32 pm\",\n      \"asr_hanafi\": \"2:07 pm\",\n      \"hijri_date\": \"1448-07-07\"\n    },\n    {\n      \"date_for\": \"2026-12-17\",\n      \"fajr\": \"6:17 am\",\n      \"shurooq\": \"7:58 am\",\n      \"dhuhr\": \"12:02 pm\",\n      \"asr\": \"1:38 pm\",\n      \"maghrib\": \"3:55 pm\",\n      \"isha\": \"5:32 pm\",\n      \"asr_hanafi\": \"2:08 pm\",\n      \"hijri_date\": \"1448-07-08\"\n    }\n  ],\n  \"status_valid\": 1,\n  \"status_code\": 1,\n  \"status_description\": \"Success.\",\n  \"prayer_method_id\": \"regents-park\",\n  \"timezone_name\": \"Europe/London\",\n  \"hijri\": \"1448-07-02\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "1fc9adef-8a66-4d5e-9fe6-6ffe8787ebfb",
+              "name": "Not modified since `If-Modified-Since` (same UTC day).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    ":location",
+                    ":times",
+                    "{{date}}.json"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                        "type": "text/plain"
+                      },
+                      "key": "fajr",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                        "type": "text/plain"
+                      },
+                      "key": "isha",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                        "type": "text/plain"
+                      },
+                      "key": "ramadan",
+                      "value": "true"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                        "type": "text/plain"
+                      },
+                      "key": "show_all",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                        "type": "text/plain"
+                      },
+                      "key": "jsoncallback",
+                      "value": "MwZHTR5M"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Same as `jsoncallback`.",
+                        "type": "text/plain"
+                      },
+                      "key": "callback",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Echoed back in the `title` field.",
+                        "type": "text/plain"
+                      },
+                      "key": "title",
+                      "value": "string"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) A place name (\"london\", \"new york\", \"makkah\") or coordinates as `lat,lng` in decimal degrees (\"51.5074,-0.1278\"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place (\"Birmingham, AL, United States\" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "51.5074,-0.1278",
+                      "key": "location"
+                    },
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) Period: `daily` (1 day), `weekly` (7 days), `monthly` (from the date to the month's end; 7 more days are added when 3 or fewer remain), `yearly` (from the date to 31 December), `ramadan` (the whole Ramadan month that holds or follows the date). (This can only be one of daily,weekly,monthly,yearly,ramadan)",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "weekly",
+                      "key": "times"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Not Modified",
+              "code": 304,
+              "header": [],
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "845b9ae2-66ba-4c56-b331-ecca2f660fa9",
+              "name": "Rate limit for the key or caller exceeded; retry later.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    ":location",
+                    ":times",
+                    "{{date}}.json"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                        "type": "text/plain"
+                      },
+                      "key": "fajr",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                        "type": "text/plain"
+                      },
+                      "key": "isha",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                        "type": "text/plain"
+                      },
+                      "key": "ramadan",
+                      "value": "true"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                        "type": "text/plain"
+                      },
+                      "key": "show_all",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                        "type": "text/plain"
+                      },
+                      "key": "jsoncallback",
+                      "value": "MwZHTR5M"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Same as `jsoncallback`.",
+                        "type": "text/plain"
+                      },
+                      "key": "callback",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Echoed back in the `title` field.",
+                        "type": "text/plain"
+                      },
+                      "key": "title",
+                      "value": "string"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) A place name (\"london\", \"new york\", \"makkah\") or coordinates as `lat,lng` in decimal degrees (\"51.5074,-0.1278\"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place (\"Birmingham, AL, United States\" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "51.5074,-0.1278",
+                      "key": "location"
+                    },
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) Period: `daily` (1 day), `weekly` (7 days), `monthly` (from the date to the month's end; 7 more days are added when 3 or fewer remain), `yearly` (from the date to 31 December), `ramadan` (the whole Ramadan month that holds or follows the date). (This can only be one of daily,weekly,monthly,yearly,ramadan)",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "weekly",
+                      "key": "times"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"string\",\n  \"error\": \"string\",\n  \"code\": \"string\",\n  \"timestamp\": \"1988-02-08T18:06:33.222Z\",\n  \"request_id\": \"string\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "7f8161c5-ca2d-4f36-a385-51ad3756532e",
+          "name": "Today's prayer times for the caller's IP location",
+          "request": {
+            "name": "Today's prayer times for the caller's IP location",
+            "description": {
+              "content": "No place in the path: the place is guessed from the caller's IP address (DB-IP). Called from a server, this gives the server's location, not the user's. Prefer sending a place or `lat,lng`.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "daily.json"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                    "type": "text/plain"
+                  },
+                  "key": "date",
+                  "value": "2026-12-28"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                    "type": "text/plain"
+                  },
+                  "key": "method",
+                  "value": "isna"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                    "type": "text/plain"
+                  },
+                  "key": "asr",
+                  "value": "shafi"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                    "type": "text/plain"
+                  },
+                  "key": "fajr",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                    "type": "text/plain"
+                  },
+                  "key": "isha",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                    "type": "text/plain"
+                  },
+                  "key": "ramadan",
+                  "value": "true"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                    "type": "text/plain"
+                  },
+                  "key": "show_all",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                    "type": "text/plain"
+                  },
+                  "key": "jsoncallback",
+                  "value": "MwZHTR5M"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Same as `jsoncallback`.",
+                    "type": "text/plain"
+                  },
+                  "key": "callback",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Echoed back in the `title` field.",
+                    "type": "text/plain"
+                  },
+                  "key": "title",
+                  "value": "string"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "7061b1d5-f696-4ad3-a7e0-0e2538d2b8da",
+              "name": "Prayer times, or a not-found or refused reply. Always check `status_valid` (1 = success). With `jsoncallback`/`callback` the same JSON is wrapped as `name({...});`.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "daily.json"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                        "type": "text/plain"
+                      },
+                      "key": "date",
+                      "value": "2026-12-28"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                        "type": "text/plain"
+                      },
+                      "key": "fajr",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                        "type": "text/plain"
+                      },
+                      "key": "isha",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                        "type": "text/plain"
+                      },
+                      "key": "ramadan",
+                      "value": "true"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                        "type": "text/plain"
+                      },
+                      "key": "show_all",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                        "type": "text/plain"
+                      },
+                      "key": "jsoncallback",
+                      "value": "MwZHTR5M"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Same as `jsoncallback`.",
+                        "type": "text/plain"
+                      },
+                      "key": "callback",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Echoed back in the `title` field.",
+                        "type": "text/plain"
+                      },
+                      "key": "title",
+                      "value": "string"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Sent to some callers without a key: a request to add a free key.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-MuslimSalat-Notice",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Valid until the next 00:00 UTC, e.g. `must-revalidate max-age=30611`.",
+                    "type": "text/plain"
+                  },
+                  "key": "Cache-Control",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "ETag",
+                  "value": "string"
+                }
+              ],
+              "body": "{\n  \"title\": \"\",\n  \"query\": \"london\",\n  \"for\": \"daily\",\n  \"method\": 5,\n  \"prayer_method_name\": \"Regent's Park Mosque (London Central Mosque)\",\n  \"daylight\": \"0\",\n  \"timezone\": \"0\",\n  \"map_image\": \"https://maps.google.com/maps/api/staticmap?center=51.508129,-0.128005&sensor=false&zoom=13&size=300x300\",\n  \"sealevel\": \"25\",\n  \"today_weather\": {\n    \"pressure\": 1017,\n    \"temperature\": \"7\"\n  },\n  \"link\": \"http://muslimsalat.com/london\",\n  \"qibla_direction\": \"118.99\",\n  \"latitude\": \"51.508129\",\n  \"longitude\": \"-0.128005\",\n  \"address\": \"London, UK\",\n  \"city\": \"London\",\n  \"state\": \"\",\n  \"postal_code\": \"\",\n  \"country\": \"UK\",\n  \"country_code\": \"GB\",\n  \"items\": [\n    {\n      \"date_for\": \"2026-12-11\",\n      \"fajr\": \"6:11 am\",\n      \"shurooq\": \"7:53 am\",\n      \"dhuhr\": \"11:59 am\",\n      \"asr\": \"1:37 pm\",\n      \"maghrib\": \"3:54 pm\",\n      \"isha\": \"5:31 pm\",\n      \"asr_hanafi\": \"2:07 pm\",\n      \"hijri_date\": \"1448-07-02\"\n    }\n  ],\n  \"status_valid\": 1,\n  \"status_code\": 1,\n  \"status_description\": \"Success.\",\n  \"prayer_method_id\": \"regents-park\",\n  \"timezone_name\": \"Europe/London\",\n  \"hijri\": \"1448-07-02\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "c119aaa6-5317-4efc-9345-001ab373a33c",
+              "name": "Not modified since `If-Modified-Since` (same UTC day).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "daily.json"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                        "type": "text/plain"
+                      },
+                      "key": "date",
+                      "value": "2026-12-28"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                        "type": "text/plain"
+                      },
+                      "key": "fajr",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                        "type": "text/plain"
+                      },
+                      "key": "isha",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                        "type": "text/plain"
+                      },
+                      "key": "ramadan",
+                      "value": "true"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                        "type": "text/plain"
+                      },
+                      "key": "show_all",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                        "type": "text/plain"
+                      },
+                      "key": "jsoncallback",
+                      "value": "MwZHTR5M"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Same as `jsoncallback`.",
+                        "type": "text/plain"
+                      },
+                      "key": "callback",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Echoed back in the `title` field.",
+                        "type": "text/plain"
+                      },
+                      "key": "title",
+                      "value": "string"
+                    }
+                  ],
+                  "variable": []
+                },
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Not Modified",
+              "code": 304,
+              "header": [],
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "e69d8e3b-2a72-4996-b656-18c8360eda45",
+              "name": "Rate limit for the key or caller exceeded; retry later.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "daily.json"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                        "type": "text/plain"
+                      },
+                      "key": "date",
+                      "value": "2026-12-28"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Fajr angle in degrees below the horizon, e.g. `18`.",
+                        "type": "text/plain"
+                      },
+                      "key": "fajr",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Your own Isha angle (`17`) or minutes after Maghrib (`90min`).",
+                        "type": "text/plain"
+                      },
+                      "key": "isha",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                        "type": "text/plain"
+                      },
+                      "key": "ramadan",
+                      "value": "true"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "When present, `weekly` starts on Monday, `monthly` covers the whole month and `yearly` the whole year, instead of starting at the date.",
+                        "type": "text/plain"
+                      },
+                      "key": "show_all",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "JSONP: wrap the reply as `name({...});`. `callback` is accepted as well. The Content-Type stays `application/json` (`text/html` with `format=jsonp`). Browsers can also call the API directly: CORS is open (`Access-Control-Allow-Origin: *`).",
+                        "type": "text/plain"
+                      },
+                      "key": "jsoncallback",
+                      "value": "MwZHTR5M"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Same as `jsoncallback`.",
+                        "type": "text/plain"
+                      },
+                      "key": "callback",
+                      "value": "string"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Echoed back in the `title` field.",
+                        "type": "text/plain"
+                      },
+                      "key": "title",
+                      "value": "string"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"string\",\n  \"error\": \"string\",\n  \"code\": \"string\",\n  \"timestamp\": \"1988-02-08T18:06:33.222Z\",\n  \"request_id\": \"string\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Calendar feeds",
+      "description": "iCalendar subscriptions and printable PDF timetables.",
+      "item": [
+        {
+          "id": "34179a55-a199-4ce5-925c-c95ba81e683b",
+          "name": "iCalendar feed of prayer times",
+          "request": {
+            "name": "iCalendar feed of prayer times",
+            "description": {
+              "content": "One event per prayer, lasting from its start until just before the next (Friday's Dhuhr is named Jumu'ah); on Ramadan days, or with `ramadan=1`, also \"Suhoor ends\" and \"Iftar\". Subscribe with `webcal://muslimsalat.com/{location}/monthly.ics`; calendar apps refresh it about every 12 hours. `daily` gives the monthly feed; `monthly` without a date covers at least 40 days. An unknown place returns an empty calendar. Calendar apps cannot send headers, so put a key in `?key=` if you use one.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                ":location",
+                "{{times}}.ics"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Add an alarm to each event this many minutes before it (0 = at the time, up to 120). Default: no alarms.",
+                    "type": "text/plain"
+                  },
+                  "key": "alert",
+                  "value": "10"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                    "type": "text/plain"
+                  },
+                  "key": "date",
+                  "value": "2026-12-28"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                    "type": "text/plain"
+                  },
+                  "key": "method",
+                  "value": "isna"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                    "type": "text/plain"
+                  },
+                  "key": "asr",
+                  "value": "shafi"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                    "type": "text/plain"
+                  },
+                  "key": "ramadan",
+                  "value": "true"
+                }
+              ],
+              "variable": [
+                {
+                  "type": "any",
+                  "value": "51.5074,-0.1278",
+                  "key": "location",
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) A place name (\"london\", \"new york\", \"makkah\") or coordinates as `lat,lng` in decimal degrees (\"51.5074,-0.1278\"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place (\"Birmingham, AL, United States\" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.",
+                    "type": "text/plain"
+                  }
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/calendar"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "2c9f3bca-c020-49cb-9c87-a60ff01c417b",
+              "name": "An iCalendar (RFC 5545) file.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    ":location",
+                    "{{times}}.ics"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Add an alarm to each event this many minutes before it (0 = at the time, up to 120). Default: no alarms.",
+                        "type": "text/plain"
+                      },
+                      "key": "alert",
+                      "value": "10"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                        "type": "text/plain"
+                      },
+                      "key": "date",
+                      "value": "2026-12-28"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                        "type": "text/plain"
+                      },
+                      "key": "ramadan",
+                      "value": "true"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) A place name (\"london\", \"new york\", \"makkah\") or coordinates as `lat,lng` in decimal degrees (\"51.5074,-0.1278\"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place (\"Birmingham, AL, United States\" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "51.5074,-0.1278",
+                      "key": "location"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "text/calendar"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/calendar"
+                }
+              ],
+              "body": "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//MuslimSalat.com//Prayer Times//EN\nMETHOD:PUBLISH\nX-FROM-URL:http://muslimsalat.com/51.5074%2C-0.1278.ics\nX-WR-RELCALID:MuslimSalat\nX-WR-CALNAME:MuslimSalat\nX-WR-TIMEZONE:Europe/London\nREFRESH-INTERVAL;VALUE=DURATION:PT12H\nX-PUBLISHED-TTL:PT12H\nBEGIN:VEVENT\nUID:c29207927f0e82d157cdbfb221c01214@muslimsalat.com\nDTSTAMP:20261211T153007Z\nDTSTART:20261211T061100Z\nDTEND:20261211T075200Z\nSUMMARY:Fajr\nDESCRIPTION:Fajr time ends at sunrise.\nBEGIN:VALARM\nACTION:DISPLAY\nDESCRIPTION:Fajr\nTRIGGER:-PT10M\nEND:VALARM\nEND:VEVENT\n...\nEND:VCALENDAR\n",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "934816e4-1ffe-4fc6-9e1f-82b8c0f378e2",
+              "name": "Not modified since `If-Modified-Since` (same UTC day).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    ":location",
+                    "{{times}}.ics"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Add an alarm to each event this many minutes before it (0 = at the time, up to 120). Default: no alarms.",
+                        "type": "text/plain"
+                      },
+                      "key": "alert",
+                      "value": "10"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                        "type": "text/plain"
+                      },
+                      "key": "date",
+                      "value": "2026-12-28"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                        "type": "text/plain"
+                      },
+                      "key": "ramadan",
+                      "value": "true"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) A place name (\"london\", \"new york\", \"makkah\") or coordinates as `lat,lng` in decimal degrees (\"51.5074,-0.1278\"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place (\"Birmingham, AL, United States\" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "51.5074,-0.1278",
+                      "key": "location"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Not Modified",
+              "code": 304,
+              "header": [],
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "f6e9e9f3-d07c-42ba-9421-eb196096b20b",
+              "name": "Rate limit for the key or caller exceeded; retry later.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    ":location",
+                    "{{times}}.ics"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Add an alarm to each event this many minutes before it (0 = at the time, up to 120). Default: no alarms.",
+                        "type": "text/plain"
+                      },
+                      "key": "alert",
+                      "value": "10"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                        "type": "text/plain"
+                      },
+                      "key": "date",
+                      "value": "2026-12-28"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "`1` adds `imsak` and `iftar` to every day (they are always there on Ramadan days). (This can only be one of 1,true)",
+                        "type": "text/plain"
+                      },
+                      "key": "ramadan",
+                      "value": "true"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) A place name (\"london\", \"new york\", \"makkah\") or coordinates as `lat,lng` in decimal degrees (\"51.5074,-0.1278\"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place (\"Birmingham, AL, United States\" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "51.5074,-0.1278",
+                      "key": "location"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"string\",\n  \"error\": \"string\",\n  \"code\": \"string\",\n  \"timestamp\": \"1988-02-08T18:06:33.222Z\",\n  \"request_id\": \"string\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "74f6bd60-1039-4294-b659-5b5e7f1bf326",
+          "name": "Printable one-page PDF timetable",
+          "request": {
+            "name": "Printable one-page PDF timetable",
+            "description": {
+              "content": "A month or Ramadan timetable on one A4 (or Letter) page. Usually answered with a 302 redirect to a stored copy on cdn.muslimsalat.com; follow redirects. Printing is rate-limited: when busy the server may answer with a preview page and `Retry-After`.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                ":location",
+                "{{period}}.pdf"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": " (This can only be one of astrolabe,illuminated,night,wall)",
+                    "type": "text/plain"
+                  },
+                  "key": "design",
+                  "value": "illuminated"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Default A4. (This can only be one of letter)",
+                    "type": "text/plain"
+                  },
+                  "key": "paper",
+                  "value": "letter"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                    "type": "text/plain"
+                  },
+                  "key": "date",
+                  "value": "2026-12-28"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                    "type": "text/plain"
+                  },
+                  "key": "method",
+                  "value": "isna"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                    "type": "text/plain"
+                  },
+                  "key": "asr",
+                  "value": "shafi"
+                }
+              ],
+              "variable": [
+                {
+                  "type": "any",
+                  "value": "51.5074,-0.1278",
+                  "key": "location",
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) A place name (\"london\", \"new york\", \"makkah\") or coordinates as `lat,lng` in decimal degrees (\"51.5074,-0.1278\"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place (\"Birmingham, AL, United States\" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.",
+                    "type": "text/plain"
+                  }
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/pdf"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "921fec68-0efd-4cf7-bfac-ec8581f037ab",
+              "name": "The PDF; or an HTML page when the place is not found or printing is busy.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    ":location",
+                    "{{period}}.pdf"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": " (This can only be one of astrolabe,illuminated,night,wall)",
+                        "type": "text/plain"
+                      },
+                      "key": "design",
+                      "value": "illuminated"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Default A4. (This can only be one of letter)",
+                        "type": "text/plain"
+                      },
+                      "key": "paper",
+                      "value": "letter"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                        "type": "text/plain"
+                      },
+                      "key": "date",
+                      "value": "2026-12-28"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) A place name (\"london\", \"new york\", \"makkah\") or coordinates as `lat,lng` in decimal degrees (\"51.5074,-0.1278\"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place (\"Birmingham, AL, United States\" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "51.5074,-0.1278",
+                      "key": "location"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/pdf"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/html"
+                }
+              ],
+              "body": "string",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "4990eca5-f7e6-409a-8c4a-0604b504a17d",
+              "name": "Redirect to the stored PDF on cdn.muslimsalat.com.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    ":location",
+                    "{{period}}.pdf"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": " (This can only be one of astrolabe,illuminated,night,wall)",
+                        "type": "text/plain"
+                      },
+                      "key": "design",
+                      "value": "illuminated"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "Default A4. (This can only be one of letter)",
+                        "type": "text/plain"
+                      },
+                      "key": "paper",
+                      "value": "letter"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "First day, `YYYY-MM-DD` or `DD-MM-YYYY` (also `today`, `tomorrow`, `yesterday`). Default: today at the place.",
+                        "type": "text/plain"
+                      },
+                      "key": "date",
+                      "value": "2026-12-28"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "A timetable id from `/api/methods.json` (e.g. `isna`, `mwl`, `umm-al-qura`, `karachi-hanafi`), or a legacy number 1-7 (1 Egyptian, 2 Karachi Shafi, 3 Karachi Hanafi, 4 ISNA, 5 MWL, 6 Umm al-Qura, 7 fixed Isha). Leave it out to get the timetable the place's local mosque or authority follows.",
+                        "type": "text/plain"
+                      },
+                      "key": "method",
+                      "value": "isna"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "School for the `asr` field. Both `asr` and `asr_hanafi` are always returned. Default: the timetable's own. (This can only be one of hanafi,shafi)",
+                        "type": "text/plain"
+                      },
+                      "key": "asr",
+                      "value": "shafi"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) A place name (\"london\", \"new york\", \"makkah\") or coordinates as `lat,lng` in decimal degrees (\"51.5074,-0.1278\"). Names are matched loosely and the best match wins, so an ambiguous name may resolve to a different place (\"Birmingham, AL, United States\" can return Birmingham, England): prefer `lat,lng`, and check `address`/`country_code` in the reply.",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "51.5074,-0.1278",
+                      "key": "location"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Found",
+              "code": 302,
+              "header": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "Location",
+                  "value": "https://EsFqpZZcwyGoydVYDSG.fmipyQpYrmwBBoG98WHeSrfvJKiL6NRifj-wVr+rBepBG"
+                }
+              ],
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Methods",
+      "description": "Calculation methods and local timetables.",
+      "item": [
+        {
+          "id": "6135ea4e-3deb-4f4b-aebf-b2bdf2dd4300",
+          "name": "List calculation methods and local timetables",
+          "request": {
+            "name": "List calculation methods and local timetables",
+            "description": {
+              "content": "Every id accepted by `method=`: the standard methods (MWL, ISNA, Umm al-Qura, Karachi, Egypt, Tehran, Jafari, Diyanet, JAKIM, MUIS, Kemenag and others) and local mosque timetables, 67 in December 2026, with their settings in plain words.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "api",
+                "methods.json"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "response": [
+            {
+              "id": "a64de21c-a123-4dd0-bc51-a0ce2abd7d21",
+              "name": "The methods, sorted by id.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "methods.json"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": \"acju-lk\",\n    \"name\": \"All Ceylon Jamiyyathul Ulama\",\n    \"verified\": true,\n    \"settings\": [\n      {\n        \"label\": \"Fajr\",\n        \"value\": \"20.1° below the horizon\"\n      },\n      {\n        \"label\": \"Isha\",\n        \"value\": \"18.8° below the horizon\"\n      },\n      {\n        \"label\": \"Asr\",\n        \"value\": \"one shadow length (Shafi, Maliki, Hanbali)\"\n      },\n      {\n        \"label\": \"Minute adjustments\",\n        \"value\": \"Fajr +1, Dhuhr +1, Asr +1, Maghrib +1, Isha -3 (minutes)\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"value\": \"up to the next minute\"\n      },\n      {\n        \"label\": \"Short summer nights\",\n        \"value\": \"no further than the middle of the night\"\n      }\n    ]\n  },\n  {\n    \"id\": \"adams-center\",\n    \"name\": \"ADAMS Center, Sterling VA (FCNA 15°)\",\n    \"verified\": true,\n    \"settings\": [\n      {\n        \"label\": \"Fajr\",\n        \"value\": \"15.2° below the horizon\"\n      },\n      {\n        \"label\": \"Isha\",\n        \"value\": \"15° below the horizon\"\n      },\n      {\n        \"label\": \"Asr\",\n        \"value\": \"one shadow length (Shafi, Maliki, Hanbali)\"\n      },\n      {\n        \"label\": \"Minute adjustments\",\n        \"value\": \"Fajr -1, Sunrise -2, Dhuhr +2, Asr +2, Maghrib +2, Isha +2 (minutes)\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"value\": \"to the nearest minute\"\n      },\n      {\n        \"label\": \"Short summer nights\",\n        \"value\": \"no further than the middle of the night\"\n      }\n    ]\n  }\n]",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Qibla",
+      "description": "Qibla compass images and the live Qibla finder.",
+      "item": [
+        {
+          "id": "a333aa8b-0fb6-4d49-a78c-d64df4e2512a",
+          "name": "Qibla compass image",
+          "request": {
+            "name": "Qibla compass image",
+            "description": {
+              "content": "A compass pointing at `degrees` clockwise from north (use `qibla_direction` from a prayer-times reply). `.gif` and `.jpg` also work. No key needed; images are cached for 30 days.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "qibla_compass",
+                ":size",
+                "{{degrees}}.png"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": " (This can only be one of classic,astrolabe,enamel,silver)",
+                    "type": "text/plain"
+                  },
+                  "key": "style",
+                  "value": "classic"
+                }
+              ],
+              "variable": [
+                {
+                  "type": "any",
+                  "value": "200",
+                  "key": "size",
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) Width and height in pixels, 50-600 (clamped).",
+                    "type": "text/plain"
+                  }
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "image/png"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "response": [
+            {
+              "id": "8502986a-5e79-42ac-80ab-dce6eaf470e6",
+              "name": "PNG image.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "qibla_compass",
+                    ":size",
+                    "{{degrees}}.png"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": " (This can only be one of classic,astrolabe,enamel,silver)",
+                        "type": "text/plain"
+                      },
+                      "key": "style",
+                      "value": "classic"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) Width and height in pixels, 50-600 (clamped).",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "200",
+                      "key": "size"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "image/png"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "image/png"
+                }
+              ],
+              "body": "string",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "5f6ce5fa-e7a5-439a-9ef4-f32d48163c35",
+              "name": "Not a compass address (bad size or degrees).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "qibla_compass",
+                    ":size",
+                    "{{degrees}}.png"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": " (This can only be one of classic,astrolabe,enamel,silver)",
+                        "type": "text/plain"
+                      },
+                      "key": "style",
+                      "value": "classic"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) Width and height in pixels, 50-600 (clamped).",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "200",
+                      "key": "size"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "51648c7c-8073-4e89-b893-6d71b9d3ba40",
+          "name": "Animated Qibla compass (SVG, astrolabe style)",
+          "request": {
+            "name": "Animated Qibla compass (SVG, astrolabe style)",
+            "description": {},
+            "url": {
+              "path": [
+                "qibla_compass",
+                ":size",
+                "{{degrees}}.svg"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "type": "any",
+                  "value": "200",
+                  "key": "size",
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ",
+                    "type": "text/plain"
+                  }
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "image/svg+xml"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "response": [
+            {
+              "id": "bee3b18e-868d-4ba1-b5b3-390419b4a321",
+              "name": "SVG image.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "qibla_compass",
+                    ":size",
+                    "{{degrees}}.svg"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) ",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "200",
+                      "key": "size"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "image/svg+xml"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "image/svg+xml"
+                }
+              ],
+              "body": "string",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "22bd1a49-5ac3-45fa-9747-02dfbed44bee",
+              "name": "Not a compass address, or a style other than astrolabe.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "qibla_compass",
+                    ":size",
+                    "{{degrees}}.svg"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) ",
+                        "type": "text/plain"
+                      },
+                      "type": "any",
+                      "value": "200",
+                      "key": "size"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "91e5bc53-0411-4b1c-ae23-35514c239419",
+          "name": "Live Qibla finder page for an iframe",
+          "request": {
+            "name": "Live Qibla finder page for an iframe",
+            "description": {
+              "content": "An HTML page that shows the Qibla for a city and, on a phone, follows the phone's compass (corrected with the World Magnetic Model).",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "code",
+                "qibla"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ",
+                    "type": "text/plain"
+                  },
+                  "key": "city",
+                  "value": "london"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "response": [
+            {
+              "id": "db2ba3d9-36f5-45b9-b8e1-35fe8ef880bb",
+              "name": "HTML page.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "code",
+                    "qibla"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) ",
+                        "type": "text/plain"
+                      },
+                      "key": "city",
+                      "value": "london"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "text/html"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/html"
+                }
+              ],
+              "body": "string",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Keys",
+      "description": "API key check.",
+      "item": [
+        {
+          "id": "082191d2-a883-49eb-b0bc-1e9e7cdcb97a",
+          "name": "Check an API key",
+          "request": {
+            "name": "Check an API key",
+            "description": {
+              "content": "Answers 200 `{\"valid\":true}` for a real MuslimSalat key allowed from the caller's site or IP. Data endpoints treat a wrong key like no key, so this is the only call that tells you a key is wrong. Also at `/key/check`.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "v1",
+                "key",
+                "check"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "response": [
+            {
+              "id": "d3c22cee-f849-4422-908e-f9e0a187bd3a",
+              "name": "The key is valid.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "key",
+                    "check"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"valid\": true\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "ef9ae178-05c9-43dc-9515-bd1e86d63e21",
+              "name": "Malformed key (e.g. shorter than 16 characters).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "key",
+                    "check"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"string\",\n  \"error\": \"string\",\n  \"code\": \"string\",\n  \"timestamp\": \"1988-02-08T18:06:33.222Z\",\n  \"request_id\": \"string\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "892beb6f-5631-4086-97f2-15e29be1bd69",
+              "name": "Missing or unknown key.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "key",
+                    "check"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"string\",\n  \"error\": \"string\",\n  \"code\": \"string\",\n  \"timestamp\": \"1988-02-08T18:06:33.222Z\",\n  \"request_id\": \"string\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "c37df680-34ba-43bd-a307-fd08fe48f465",
+              "name": "Disabled key, a key not made for MuslimSalat, or a site or IP the key is not allowed from.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "key",
+                    "check"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"string\",\n  \"error\": \"string\",\n  \"code\": \"string\",\n  \"timestamp\": \"1988-02-08T18:06:33.222Z\",\n  \"request_id\": \"string\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://muslimsalat.com"
+    },
+    {
+      "key": "location",
+      "value": "51.5074,-0.1278"
+    },
+    {
+      "key": "times",
+      "value": "weekly"
+    },
+    {
+      "key": "date",
+      "value": "25-12-2026"
+    },
+    {
+      "key": "period",
+      "value": "monthly"
+    },
+    {
+      "key": "degrees",
+      "value": "118.99"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "description": "Your free MuslimSalat API key (https://docs.globalquran.com/keys?for=salat). Optional for now; requested for new apps."
+    }
+  ],
+  "info": {
+    "_postman_id": "f80b2602-1532-440e-9d2d-69f2c2e2f528",
+    "name": "MuslimSalat Prayer Times API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": {
+      "content": "Islamic prayer times (Fajr, sunrise, Dhuhr, Asr, Maghrib, Isha), Hijri dates, Ramadan suhoor and iftar, and Qibla direction for any place, as JSON, JSONP or iCalendar. Free and in use since 2012.\n\n**Local timetables.** Unless you pass `method`, each place gets the timetable its local mosque or authority follows (for example Regent's Park Mosque for London, Umm al-Qura for Makkah), named in every reply. `/api/methods.json` lists the 67 methods and timetables.\n\n**API key.** Free keys are issued at https://docs.globalquran.com/keys?for=salat. The site asks every new app, site and widget to send one, as `?key=` (or `apikey=`) or the `X-API-Key` header. Apps that already used the API keep working without one. Requests without a key are answered today, but a keyless caller may get a `notice` field and `X-MuslimSalat-Notice` header, and new keyless callers may be refused with `status_code` 11. A wrong key on a data call is treated like no key; use `/v1/key/check` to test one. Fair use; limits belong to your key (HTTP 429 when exceeded).\n\n**Things to know**\n- A place that is not found is HTTP 200 with `status_valid` 0. Always check `status_valid`.\n- Place names are matched loosely; send `lat,lng` when you have it and check `address` and `country_code`.\n- Times are 12-hour strings such as `\"6:05 am\"`, local to `timezone_name`; dates are not zero-padded (`\"2026-12-6\"`).\n- Near the poles a time that does not occur that day is an empty string.\n- Many numbers are strings (`latitude`, `qibla_direction`, `timezone`, `daylight`) for compatibility with the 2012 format.\n- Replies are cacheable until the next 00:00 UTC (`Cache-Control`, `ETag`, `Last-Modified`; `If-Modified-Since` gives 304).\n- CORS is open, so browsers can call the API directly; JSONP is also available.\n- Ramadan start and Hijri dates are calculated; local moon sighting can differ by a day.\n\nDocs: https://muslimsalat.com/api/ · MCP server for AI assistants: https://mcp.muslimsalat.com\n\nContact Support:\n Name: MuslimSalat\n Email: info@muslimsalat.com",
+      "type": "text/plain"
+    }
+  }
+}
